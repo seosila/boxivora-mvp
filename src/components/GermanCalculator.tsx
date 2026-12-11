@@ -177,7 +177,7 @@ export default function GermanCalculator({ kind }: { kind: Kind }) {
       <p className="formula">{kind === 'area' ? 'Teilfläche = Länge × Breite' : kind === 'pool' ? 'Wasserfläche = ' + poolFormulas[pool] :
         kind === 'cylinder' && diameter ? 'Volumen = π × (Durchmesser ÷ 2)² × Höhe' : 'Volumen = ' + shapes[kind === 'cylinder' ? 'cylinder' : shape].formula}</p>
       <h2>Ergebnis</h2>
-      <div aria-live="polite">
+      <div role="status" aria-atomic="true">
         {result.length ? <dl>{result.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl> : <p className="muted">Gib deine Maße ein und starte die Berechnung.</p>}
       </div>
     </aside>
