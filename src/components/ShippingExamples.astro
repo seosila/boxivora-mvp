@@ -1,0 +1,39 @@
+---
+import type { ShippingKind } from '../lib/shipping-content';
+
+interface Props {
+  kind: ShippingKind | 'cubic';
+}
+
+const { kind } = Astro.props;
+---
+
+{kind === 'cubic' && <>
+  <h2>How to calculate cubic feet for multiple boxes</h2>
+  <p>Add one row for each box size and enter how many boxes of that size you have. For example, three 24 × 12 × 12 in boxes take up 3 × 2 = 6 ft³, and two 18 × 12 × 12 in boxes take up 2 × 1.5 = 3 ft³. Together they occupy 9 ft³. Allow room for gaps between boxes when planning a move or choosing a storage space.</p>
+  <p>For a freight quote in cubic meters, use the <a href="/cbm-calculator/">CBM calculator for shipping cartons</a>. For one box, use the <a href="/box-volume-calculator/">box volume calculator to see its volume in multiple units</a>.</p>
+</>}
+
+{kind === 'dimensional' && <>
+  <h2>When actual weight is higher than dimensional weight</h2>
+  <p>Take the same 20 × 15 × 10 in package and divisor of 139 from the example above. Its dimensional weight stays at about 21.58 lb, but if the sealed package weighs 25 lb, the estimated billable weight is 25 lb. Enter the weight of the entire sealed package, including the box and packing materials.</p>
+  <p>If you are still selecting packaging, <a href="/box-size-calculator/">find the minimum box size for your item and padding</a>. For the space a freight shipment occupies, <a href="/cbm-calculator/">calculate the shipment volume in cubic meters</a>.</p>
+</>}
+
+{kind === 'pallet' && <>
+  <h2>How a pallet weight limit changes the box count</h2>
+  <p>The 48 × 40 in pallet in the example above can fit 80 cartons by size. If each carton weighs 10 lb and the available payload is 600 lb, the weight limit brings the estimate down to 60 cartons: three full layers of 16 and 12 cartons in a partial fourth layer. Use the payload available for the cartons after subtracting the empty pallet weight from the loaded weight limit.</p>
+  <p>Once the pallet is loaded, use its outside footprint and total height to <a href="/cbm-calculator/">calculate the loaded pallet volume in CBM</a>.</p>
+</>}
+
+{kind === 'box-size' && <>
+  <h2>How to choose a stock box</h2>
+  <p>If your padded product needs at least 12 × 8 × 6 in inside, a stock box with inside dimensions of 12 × 8 × 5 in is an inch too shallow. A 13 × 9 × 6 in box meets all three minimum dimensions in the planned orientation. Check the seller’s listed inside dimensions before ordering.</p>
+  <p>After packing, measure the sealed box on the outside and use those dimensions to <a href="/dimensional-weight-calculator/">estimate dimensional weight for parcel shipping</a>.</p>
+</>}
+
+{kind === 'packing' && <>
+  <h2>How box orientation affects the packing count</h2>
+  <p>In the 12 × 10 × 8 in carton above, keeping the 2 in side vertical gives four layers. Aligning the 4 in side with the carton length fits three items along the length and three along the width, for 3 × 3 × 4 = 36 items. The inch left over across the width is too narrow for another whole item. Rotating every item 90 degrees on the base gives 4 × 2 × 4 = 32 items.</p>
+  <p>If the payload limit is 15 lb and each item weighs 0.5 lb, load up to 30 items in that carton. To plan the next step, <a href="/pallet-calculator/">estimate how many filled cartons fit on a pallet</a>.</p>
+</>}

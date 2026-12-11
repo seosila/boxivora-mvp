@@ -14,6 +14,7 @@ import ShippingCalculator from '../components/ShippingCalculator';
 import SquareFootageGuide from '../components/SquareFootageGuide.astro';
 import VolumeGuide from '../components/VolumeGuide.astro';
 import CbmGuide from '../components/CbmGuide.astro';
+import ShippingExamples from '../components/ShippingExamples.astro';
 import { shapes } from '../lib/math';
 import { calculators } from '../lib/content';
 export function getStaticPaths() {
@@ -45,6 +46,8 @@ const { tool } = Astro.props;
       {tool.mode === 'area' && <SquareFootageGuide />}
       {tool.mode === 'volume' && <VolumeGuide />}
       {tool.mode === 'shipping' && tool.kind === 'cbm' && <CbmGuide />}
+      {tool.mode === 'cubic' && <ShippingExamples kind="cubic" />}
+      {tool.mode === 'shipping' && <ShippingExamples kind={tool.kind} />}
       {tool.mode === 'pool' && <PoolGuide />}
       {tool.mode === 'tank' && <TankGuide />}
       {tool.mode === 'aquarium' && <AquariumGuide />}
