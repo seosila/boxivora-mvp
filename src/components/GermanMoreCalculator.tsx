@@ -270,7 +270,7 @@ export default function GermanMoreCalculator({ kind }: { kind: GermanMoreKind })
           <legend>Kistengröße {index + 1}</legend>
           <InputGroup inputs={dimensions('row' + item + '-', bounds)} units={mixed} />
           <InputGroup inputs={[{ ...quantity, key: 'count' + item }]} />
-          {items.length > 1 && <button className="secondary" type="button" onClick={() => { setItems(items.filter(id => id !== item)); clear(); }}>Kistengröße {index + 1} entfernen</button>}
+          {items.length > 1 && <button className="quiet" type="button" onClick={() => { setItems(items.filter(id => id !== item)); clear(); }}>Kistengröße {index + 1} entfernen</button>}
         </fieldset>)}
         <button className="secondary" type="button" onClick={() => { setItems([...items, nextItem]); setNextItem(nextItem + 1); clear(); }}>Weitere Kistengröße hinzufügen</button>
       </>}
@@ -286,7 +286,7 @@ export default function GermanMoreCalculator({ kind }: { kind: GermanMoreKind })
       <div className="technical"><Diagram shape={diagramShape} diameter={Boolean(geometry) && diameter}
         localized={{ title: diagramLabel, description: 'Schematische Darstellung der eingegebenen Form.' }} /></div>
       <h2>Ergebnis</h2>
-      <div aria-live="polite">
+      <div role="status" aria-atomic="true">
         {result.length ? <dl>{result.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p className="muted">Gib deine Maße ein und starte die Berechnung.</p>}
       </div>
     </aside>
