@@ -29,4 +29,10 @@ export const calculators = [
     example: 'A flat-ended horizontal tank with a 4 ft inside diameter and an 8 ft inside length holds about 752 US gallons when full. At 2 ft of liquid depth, it holds about 376 US gallons.',
     guidance: 'Measure the tank’s inside dimensions. For a horizontal cylinder, use the straight length between its flat ends and measure the liquid depth vertically from the lowest point of the tank.',
   },
+  {
+    mode: 'aquarium', slug: 'aquarium-volume-calculator', title: 'Aquarium Volume Calculator', short: 'Aquarium volume', shape: 'aquarium',
+    description: 'Calculate fish tank capacity in US gallons and liters. Estimate aquarium water volume after accounting for the waterline, substrate, and submerged decor.',
+    example: 'A rectangular fish tank measuring 20 × 10 × 12 inches inside holds 10.39 US gallons to the rim. With 11 inches of water depth from the bottom and a 1-inch substrate layer treated as solid, the estimated water volume is 8.66 US gallons before decor.',
+    guidance: 'Measure between the inside faces of the glass. For a cylindrical aquarium, measure across the inside at the widest point to get the diameter.',
+  },
 ] as const;

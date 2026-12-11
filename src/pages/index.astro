@@ -16,7 +16,7 @@ import { calculators } from '../lib/content';
   </section>
   <section id="calculators" class="wrap tool-section">
     <h2>Choose a calculator</h2>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {calculators.map(tool => <article class="surface tool-card">
         <div class="technical"><Diagram shape={tool.shape} /></div>
         <h3><a href={'/' + tool.slug + '/'}>{tool.title} <span aria-hidden="true">↗</span></a></h3>
