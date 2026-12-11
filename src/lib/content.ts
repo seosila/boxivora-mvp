@@ -1,3 +1,5 @@
+import { geometryCalculators } from './geometry-content';
+
 export const calculators = [
   {
     mode: 'area', slug: 'square-footage-calculator', title: 'Square Footage Calculator', short: 'Square footage', shape: 'area',
@@ -41,4 +43,5 @@ export const calculators = [
     example: 'A 10 × 10 ft slab, 4 in thick, needs about 1.235 cubic yards before allowance. With 10% extra, the estimate is about 1.358 cubic yards, or 62 whole bags at a yield of 0.60 cubic feet each.',
     guidance: 'Measure the space the concrete will fill. For a round column or post hole, measure across the center for the inside diameter, then measure the height or depth.',
   },
+  ...geometryCalculators,
 ] as const;

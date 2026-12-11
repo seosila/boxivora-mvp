@@ -30,11 +30,13 @@ const descriptions = {
   pyramid: 'Pyramid with rectangular base and perpendicular height from the base to the tip.',
 };
 
-export default function Diagram({ shape }: { shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' | 'slab' | 'column' }) {
+export default function Diagram({ shape, diameter = false }: { diameter?: boolean; shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' | 'slab' | 'column' }) {
   const id = useId();
+  const diameterLines = { cylinder: 'M62 43h65', sphere: 'M72 85h55', cone: 'M67 118h60' };
+  const diameterLine = diameter && (shape === 'cylinder' || shape === 'sphere' || shape === 'cone') ? diameterLines[shape] : '';
   return <svg viewBox="0 0 260 155" role="img" aria-labelledby={id + '-title'} aria-describedby={id + '-desc'} className="diagram">
     <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shape === 'aquarium' ? 'Aquarium water and substrate diagram' : shape === 'slab' ? 'Rectangular concrete pour' : shape === 'column' ? 'Round concrete pour' : shapes[shape].name}</title>
-    <desc id={id + '-desc'}>{descriptions[shape]} Dimensions are illustrative.</desc>
-    <path d={artwork[shape]} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
+    <desc id={id + '-desc'}>{diameterLine ? 'The diameter line runs across the circle through its center.' : descriptions[shape]} Dimensions are illustrative.</desc>
+    <path d={artwork[shape] + (diameterLine ? ' ' + diameterLine : '')} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
   </svg>;
 }

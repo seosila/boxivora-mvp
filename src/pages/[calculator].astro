@@ -9,6 +9,8 @@ import AquariumCalculator from '../components/AquariumCalculator';
 import AquariumGuide from '../components/AquariumGuide.astro';
 import ConcreteCalculator from '../components/ConcreteCalculator';
 import ConcreteGuide from '../components/ConcreteGuide.astro';
+import GeometryCalculator from '../components/GeometryCalculator';
+import { shapes } from '../lib/math';
 import { calculators } from '../lib/content';
 export function getStaticPaths() {
   return calculators.map(tool => ({ params: { calculator: tool.slug }, props: { tool } }));
@@ -22,8 +24,14 @@ const { tool } = Astro.props;
       : tool.mode === 'tank' ? <TankCalculator client:load />
       : tool.mode === 'aquarium' ? <AquariumCalculator client:load />
       : tool.mode === 'concrete' ? <ConcreteCalculator client:load />
+      : tool.mode === 'geometry' ? <GeometryCalculator shape={tool.shape} client:load />
       : <Calculator mode={tool.mode} client:load />}
     <article class="reading">
+      {tool.mode === 'geometry' && <>
+        <h2>{tool.formulaTitle}</h2>
+        <p><strong>Volume = {shapes[tool.shape].formula}</strong></p>
+        <p>{tool.formulaNote}</p>
+      </>}
       <h2>Worked example</h2><p>{tool.example}</p>
       <h2>How to measure</h2><p>{tool.guidance}</p>
       {tool.mode === 'pool' && <PoolGuide />}
@@ -31,8 +39,11 @@ const { tool } = Astro.props;
       {tool.mode === 'aquarium' && <AquariumGuide />}
       {tool.mode === 'concrete' && <ConcreteGuide />}
       <p>See <a href="/methodology/">formulas, conversions, and rounding</a>.</p>
+      {tool.mode === 'geometry' && <p>{tool.related.context} <a href={'/' + tool.related.slug + '/'}>{tool.related.title}</a>.</p>}
       <h2>Related calculators</h2>
-      <ul>{calculators.filter(another => another.mode !== tool.mode).map(another => <li><a href={'/' + another.slug + '/'}>{another.title}</a></li>)}</ul>
+      <ul>{calculators.filter(another => another.slug !== tool.slug &&
+        (tool.mode === 'geometry' ? another.mode === 'geometry' && another.slug !== tool.related.slug :
+          tool.mode === 'volume' || another.mode !== 'geometry')).map(another => <li><a href={'/' + another.slug + '/'}>{another.title}</a></li>)}</ul>
     </article>
   </div>
 </Site>
