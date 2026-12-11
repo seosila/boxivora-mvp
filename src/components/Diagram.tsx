@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { shapes, type Shape } from '../lib/math';
 
 const artwork = {
+  tank: 'M73 40h112c15 0 25 17 25 38s-10 38-25 38H73 M73 40c15 0 25 17 25 38s-10 38-25 38S48 99 48 78s10-38 25-38 M48 78h50',
   pool: 'M53 39h154v78H53z M53 78h154 M130 39v78 M43 126h174',
   area: 'M49 32H199V117H49Z M49 127v10m150-10v10M49 132h150 M209 32h10m-10 85h10m-5-85v85',
   prism: 'M47 54h124v75H47z M47 54l42-31h124v75l-42 31 M171 54l42-31 M89 23v75h124 M47 129l42-31',
@@ -12,6 +13,7 @@ const artwork = {
   pyramid: 'M55 108l110 24 48-38-110-24z M55 108l73-86 85 72 M165 132l-37-110-25 48 M128 22v79',
 };
 const descriptions = {
+  tank: 'A horizontal cylinder with a liquid level marked across its circular end.',
   pool: 'Top view of a rectangular pool with the length and width measured at the waterline.',
   area: 'Rectangle with length and width marked along adjacent edges.',
   prism: 'Box with length, width, and height along three edges.',
@@ -22,10 +24,10 @@ const descriptions = {
   pyramid: 'Pyramid with rectangular base and perpendicular height from the base to the tip.',
 };
 
-export default function Diagram({ shape }: { shape: Shape | 'area' | 'pool' }) {
+export default function Diagram({ shape }: { shape: Shape | 'area' | 'pool' | 'tank' }) {
   const id = useId();
   return <svg viewBox="0 0 260 155" role="img" aria-labelledby={id + '-title'} aria-describedby={id + '-desc'} className="diagram">
-    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shapes[shape].name}</title>
+    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shapes[shape].name}</title>
     <desc id={id + '-desc'}>{descriptions[shape]} Dimensions are illustrative.</desc>
     <path d={artwork[shape]} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
   </svg>;

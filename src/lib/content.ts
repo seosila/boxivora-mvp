@@ -23,4 +23,10 @@ export const calculators = [
     example: 'A 24 × 12 ft rectangular pool that slopes evenly from 3 ft to 5 ft has an average water depth of 4 ft. It holds 1,152 cubic feet, or about 8,618 US gallons.',
     guidance: 'Use the inside dimensions at the waterline. For a round pool, measure straight across the center to get the diameter.',
   },
+  {
+    mode: 'tank', slug: 'tank-volume-calculator', title: 'Tank Volume Calculator', short: 'Tank volume', shape: 'tank',
+    description: 'Find tank capacity and liquid volume in US gallons, liters, and cubic feet for horizontal cylinders, vertical cylinders, and rectangular tanks.',
+    example: 'A flat-ended horizontal tank with a 4 ft inside diameter and an 8 ft inside length holds about 752 US gallons when full. At 2 ft of liquid depth, it holds about 376 US gallons.',
+    guidance: 'Measure the tank’s inside dimensions. For a horizontal cylinder, use the straight length between its flat ends and measure the liquid depth vertically from the lowest point of the tank.',
+  },
 ] as const;
