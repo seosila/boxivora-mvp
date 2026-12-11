@@ -2,7 +2,7 @@
 import Site from '../../layouts/Site.astro';
 import Diagram from '../../components/Diagram';
 import { germanCategories } from '../../lib/german';
-import { calculatorCategories } from '../../lib/categories';
+import { calculators } from '../../lib/content';
 const relatedLinks: Record<string, { title: string; href: string }[]> = {
   area: [{ title: 'Passende Kartongröße aus Produktmaßen ermitteln', href: '/de/kartongroesse-berechnen/' }],
   'home-garden': [{ title: 'Bodenfläche, Paketanzahl und Kosten berechnen', href: '/de/quadratmeter-berechnen/' }],
@@ -32,7 +32,7 @@ const relatedLinks: Record<string, { title: string; href: string }[]> = {
         {section.id === 'unit-converters' && <p class="muted catalog-note">Diese Rechner ermöglichen die Umrechnung zwischen metrischen und US-amerikanischen Volumeneinheiten.</p>}
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {section.tools.map(tool => {
-            const original = calculatorCategories.flatMap(category => category.tools).find(item => '/' + item.slug + '/' === tool.english);
+            const original = calculators.find(item => '/' + item.slug + '/' === tool.english);
             return <article class:list={['surface', 'tool-card', { 'solo-tool': section.tools.length === 1 }]}>
               {original && <div class="technical"><Diagram shape={original.shape} /></div>}
               <div><h3><a href={tool.path}>{tool.title} <span aria-hidden="true">↗</span></a></h3><p>{tool.description}</p></div>
