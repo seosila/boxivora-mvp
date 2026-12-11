@@ -34,6 +34,7 @@ const { tool } = Astro.props;
       : tool.mode === 'shipping' ? <ShippingCalculator kind={tool.kind} client:load />
       : <Calculator mode={tool.mode} client:load />}
     <article class="reading">
+      <p class="muted">Results are estimates for informational and planning purposes. Verify measurements and project-specific requirements before use. See our <a href="/methodology/">methodology</a> and <a href="/terms/">terms of use</a>.</p>
       {tool.mode === 'shipping' && <><h2>{tool.formulaTitle}</h2><p>{tool.formulaNote}</p></>}
       {tool.mode === 'shipping' && tool.kind === 'dimensional' && <p>Check your service’s current divisor and rounding rules with your carrier. <a href="https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight">UPS shipping dimensions and weight</a></p>}
       {tool.mode === 'geometry' && <>
