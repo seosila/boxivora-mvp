@@ -2,6 +2,8 @@ import { useId } from 'react';
 import { shapes, type Shape } from '../lib/math';
 
 const artwork = {
+  slab: 'M40 77h128v29H40z M40 77l42-34h136v28l-50 35 M168 77l50-34',
+  column: 'M62 43a65 18 0 1 0 130 0a65 18 0 1 0-130 0 M62 43v79a65 18 0 0 0 130 0V43 M62 43h130',
   aquarium: 'M49 32v90h162V32 M49 53h162 M49 103h162 M70 103l11-12 10 12 M138 103l13-18 17 18',
   tank: 'M73 40h112c15 0 25 17 25 38s-10 38-25 38H73 M73 40c15 0 25 17 25 38s-10 38-25 38S48 99 48 78s10-38 25-38 M48 78h50',
   pool: 'M53 39h154v78H53z M53 78h154 M130 39v78 M43 126h174',
@@ -14,6 +16,8 @@ const artwork = {
   pyramid: 'M55 108l110 24 48-38-110-24z M55 108l73-86 85 72 M165 132l-37-110-25 48 M128 22v79',
 };
 const descriptions = {
+  slab: 'Rectangular concrete pour with length and width at the top and vertical thickness along the edge.',
+  column: 'Cylinder with the diameter measured all the way across the circular top and the height measured between the bases.',
   aquarium: 'Side view of a fish tank showing the waterline, substrate bed, and submerged decor.',
   tank: 'A horizontal cylinder with a liquid level marked across its circular end.',
   pool: 'Top view of a rectangular pool with the length and width measured at the waterline.',
@@ -26,10 +30,10 @@ const descriptions = {
   pyramid: 'Pyramid with rectangular base and perpendicular height from the base to the tip.',
 };
 
-export default function Diagram({ shape }: { shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' }) {
+export default function Diagram({ shape }: { shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' | 'slab' | 'column' }) {
   const id = useId();
   return <svg viewBox="0 0 260 155" role="img" aria-labelledby={id + '-title'} aria-describedby={id + '-desc'} className="diagram">
-    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shape === 'aquarium' ? 'Aquarium water and substrate diagram' : shapes[shape].name}</title>
+    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shape === 'aquarium' ? 'Aquarium water and substrate diagram' : shape === 'slab' ? 'Rectangular concrete pour' : shape === 'column' ? 'Round concrete pour' : shapes[shape].name}</title>
     <desc id={id + '-desc'}>{descriptions[shape]} Dimensions are illustrative.</desc>
     <path d={artwork[shape]} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
   </svg>;

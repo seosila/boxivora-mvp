@@ -56,7 +56,7 @@ test('totals multiple items with mixed units and quantity', async ({ page }) => 
   await expect(page.getByRole('status')).toContainText('8 ft³');
 });
 
-for (const path of ['/', '/square-footage-calculator/', '/volume-calculator/', '/cubic-feet-calculator/', '/pool-volume-calculator/', '/tank-volume-calculator/', '/aquarium-volume-calculator/', '/methodology/', '/privacy/', '/contact/']) {
+for (const path of ['/', '/square-footage-calculator/', '/volume-calculator/', '/cubic-feet-calculator/', '/pool-volume-calculator/', '/tank-volume-calculator/', '/aquarium-volume-calculator/', '/concrete-volume-calculator/', '/methodology/', '/privacy/', '/contact/']) {
   test('mobile accessibility and preview metadata at ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(path);
@@ -75,10 +75,11 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   const xml = await request.get('/sitemap.xml');
   expect(xml.ok()).toBe(true);
   const sitemap = await xml.text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(8);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(9);
   expect(sitemap).toContain('/cubic-feet-calculator/');
   expect(sitemap).toContain('/pool-volume-calculator/');
   expect(sitemap).toContain('/tank-volume-calculator/');
   expect(sitemap).toContain('/aquarium-volume-calculator/');
+  expect(sitemap).toContain('/concrete-volume-calculator/');
   expect(sitemap).not.toMatch(/privacy|contact/);
 });

@@ -35,4 +35,10 @@ export const calculators = [
     example: 'A rectangular fish tank measuring 20 × 10 × 12 inches inside holds 10.39 US gallons to the rim. With 11 inches of water depth from the bottom and a 1-inch substrate layer treated as solid, the estimated water volume is 8.66 US gallons before decor.',
     guidance: 'Measure between the inside faces of the glass. For a cylindrical aquarium, measure across the inside at the widest point to get the diameter.',
   },
+  {
+    mode: 'concrete', slug: 'concrete-volume-calculator', title: 'Concrete Volume Calculator', short: 'Concrete volume', shape: 'slab',
+    description: 'Calculate how much concrete you need in cubic yards for slabs, footings, and round columns. Add an allowance and estimate whole bags using the mix yield.',
+    example: 'A 10 × 10 ft slab, 4 in thick, needs about 1.235 cubic yards before allowance. With 10% extra, the estimate is about 1.358 cubic yards, or 62 whole bags at a yield of 0.60 cubic feet each.',
+    guidance: 'Measure the space the concrete will fill. For a round column or post hole, measure across the center for the inside diameter, then measure the height or depth.',
+  },
 ] as const;
