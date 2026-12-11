@@ -17,4 +17,10 @@ export const calculators = [
     example: 'A box measuring 24 in × 1 ft × 30.48 cm is 2 cubic feet. Three identical boxes occupy 6 cubic feet in total.',
     guidance: 'Use outside dimensions for packing or shipping estimates. Each result assumes a rectangular box. For irregular objects, using the widest points gives the volume of a bounding box.',
   },
+  {
+    mode: 'pool', slug: 'pool-volume-calculator', title: 'Pool Volume Calculator', short: 'Pool volume', shape: 'pool',
+    description: 'Calculate how many US gallons of water your rectangular, round, or oval pool holds. Use water depth or shallow and deep ends, with results in gallons and liters.',
+    example: 'A 24 × 12 ft rectangular pool that slopes evenly from 3 ft to 5 ft has an average water depth of 4 ft. It holds 1,152 cubic feet, or about 8,618 US gallons.',
+    guidance: 'Use the inside dimensions at the waterline. For a round pool, measure straight across the center to get the diameter.',
+  },
 ] as const;
