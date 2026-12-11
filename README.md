@@ -38,6 +38,6 @@ No hosting, tracking, paid services, or DNS changes are required for local revie
 
 ## Enable contact delivery
 
-Create a dedicated Boxivora form in Formspree and set the confirmed mailbox as its notification recipient in the Formspree dashboard. Set the build environment variable `BOXIVORA_FORMSPREE_ID` to the ID following `/f/` in that form's URL. The public HTML contains the form ID only. Review the Formspree settings and verify an approved preview submission reaches the inbox before launch.
+The dedicated Boxivora Contact form uses Formspree ID `mgayayny`. Set `BOXIVORA_FORMSPREE_ID=mgayayny` in the hosting build environment or in an ignored local `.env.local` file. Omit the variable to disable delivery on a preview. Manage the notification recipient in Formspree and verify an approved preview submission reaches the inbox before launch.
 
 Browser delivery tests intercept requests locally. To exercise them, set `BOXIVORA_FORMSPREE_ID=boxivoratest` for both the build and browser test command. Afterwards, remove the dummy variable before rebuilding a shareable preview.
