@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro';
+
+const formulas = [
+  ['Quader', 'Länge × Breite × Höhe'],
+  ['Würfel', 'Kantenlänge³'],
+  ['Zylinder', 'π × Radius² × Höhe'],
+  ['Kugel', '4/3 × π × Radius³'],
+  ['Kegel', '1/3 × π × Radius² × Höhe'],
+  ['Pyramide mit rechteckiger Grundfläche', '1/3 × Grundlänge × Grundbreite × Höhe'],
+];
+---
+<Site german title="Berechnungsmethoden" description="So berechnet Boxivora Flächen, Volumen, Materialbedarf und Versandmaße. Mit Formeln, Einheiten und Rundungsregeln.">
+  <article class="wrap reading info-page">
+    <h1>Berechnungs<wbr />methoden</h1>
+    <h2>Länge und Fläche</h2>
+    <p>Ein Meter entspricht 100 Zentimetern. Für den <a href="/de/quadratmeter-berechnen/">Quadratmeter-Rechner</a> werden die Maße in Meter umgerechnet. Er multipliziert für jede rechteckige Teilfläche Länge und Breite und addiert die Teilflächen.</p>
+    <h2>Materialbedarf und Pakete</h2>
+    <p>Multipliziere die Fläche mit dem Faktor (1 + Verschnitt in Prozent ÷ 100). Teile den Bedarf durch die Fläche pro Paket und runde auf ganze Pakete auf. Die Kostenschätzung multipliziert die Paketanzahl mit dem eingegebenen Stückpreis. Lieferkosten und weitere Preisbestandteile kannst du separat berücksichtigen.</p>
+    <h2>Volumenformeln</h2>
+    <dl>{formulas.map(([name, formula]) => <div><dt>{name}</dt><dd>{formula}</dd></div>)}</dl>
+    <p>Die Höhe von Kegel und Pyramide steht senkrecht zur Grundfläche. Der <a href="/de/kubikfuss-berechnen/">Kubikfuß-Rechner</a> rechnet die Maße jeder Kiste zunächst in Fuß um. Dann multipliziert er das Volumen je Kiste mit der Stückzahl und addiert die Ergebnisse.</p>
+    <h2>Wassermenge im Pool</h2>
+    <p>Der <a href="/de/pool-rechner/">Pool-Rechner</a> multipliziert die Wasserfläche mit der mittleren Wassertiefe. Bei einem gleichmäßig abfallenden Boden ist das der Mittelwert aus flachem und tiefem Ende. Für ovale Becken verwendet der Rechner eine Ellipse als Grundfläche.</p>
+    <h2>Tankvolumen und Füllstand</h2>
+    <p>Der <a href="/de/tankinhalt-berechnen/">Tankrechner</a> verwendet die Innenmaße. Bei senkrechten Behältern ergibt sich die Füllmenge aus der Grundfläche mal Füllhöhe. Bei einem liegenden Zylinder wird die Fläche des gefüllten Kreisabschnitts mit der Innenlänge multipliziert.</p>
+    <h2>Wasservolumen im Aquarium</h2>
+    <p>Der <a href="/de/aquarium-liter-berechnen/">Aquarium-Rechner</a> zieht vom Volumen bis zur Wasserlinie das geschätzte Volumen der Feststoffe im Bodengrund und das Verdrängungsvolumen der eingetauchten Dekoration ab.</p>
+    <h2>Betonbedarf und Sackzahl</h2>
+    <p>Der <a href="/de/betonrechner/">Betonrechner</a> berechnet das Volumen für das gewählte Bauteil, multipliziert es mit der Stückzahl und rechnet die Zugabe hinzu. Für die Sackzahl teilt er den Gesamtbedarf durch die Ergiebigkeit je Sack in Litern und rundet auf.</p>
+    <h2>Verpackung und Versand</h2>
+    <p>Der <a href="/de/cbm-rechner/">CBM-Rechner</a> multipliziert das Außenvolumen eines Kartons mit der Anzahl gleich großer Kartons. Der <a href="/de/volumengewicht-berechnen/">Volumengewichtsrechner</a> teilt das Außenvolumen in cm³ durch den eingegebenen Faktor. Der <a href="/de/palettenrechner/">Palettenrechner</a> und der <a href="/de/karton-packrechner/">Packrechner</a> prüfen einheitliche Ausrichtungen und zählen nur ganze Kartons oder Produkte.</p>
+    <h2>Umrechnung und Rundung</h2>
+    <p>Bei Volumeneinheiten wird der Umrechnungsfaktor für Längen hoch drei genommen. Ein Kubikmeter entspricht 1.000 Litern, ein Liter 1.000 cm³ und ein Kubikfuß 1.728 Kubikzoll. Die Rechner geben gerundete Werte aus und rechnen mit ungerundeten Zwischenergebnissen weiter. Sehr kleine Werte können in wissenschaftlicher Schreibweise erscheinen. Eurobeträge werden auf Cent gerundet.</p>
+  </article>
+</Site>

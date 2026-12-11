@@ -24,6 +24,7 @@ const related = germanRoutes.filter(item => item.kind !== tool.kind && relatedPa
       {tool.sections.map(([title, copy]) => <section><h2>{title}</h2><p>{copy}</p></section>)}
       {tool.kind === 'volume' && <p>Für einen Zylinder kannst du im <a href="/de/zylindervolumen-berechnen/">Zylinderrechner direkt den Durchmesser eingeben</a>. Für ein Schwimmbecken mit Angabe der tatsächlichen Wassertiefe eignet sich der <a href="/de/pool-rechner/">Pool-Rechner</a>.</p>}
       {tool.kind === 'pool' && <p>Für andere zylindrische Behälter kannst du das <a href="/de/zylindervolumen-berechnen/">Zylindervolumen aus Durchmesser und Höhe berechnen</a>.</p>}
+      <p>Mehr zu <a href="/de/berechnungsmethoden/">Formeln, Umrechnungen und Rundung</a>.</p>
       <h2>Weitere Rechner</h2>
       <ul>{related.map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
     </article>

@@ -1,0 +1,87 @@
+---
+interface Props { german?: boolean }
+const { german = false } = Astro.props;
+const formId = import.meta.env.BOXIVORA_FORMSPREE_ID?.trim();
+if (formId && !/^[a-z0-9]+$/i.test(formId)) {
+  throw new Error('BOXIVORA_FORMSPREE_ID must contain only the Formspree form ID.');
+}
+const endpoint = formId ? 'https://formspree.io/f/' + formId : undefined;
+const copy = german ? {
+  preview: 'In dieser Vorschau ist der E-Mail-Versand deaktiviert.',
+  email: 'Deine E-Mail-Adresse', message: 'Deine Nachricht',
+  trap: 'Dieses Feld bitte leer lassen', privacy: 'Wir verwenden deine E-Mail-Adresse, um dir zu antworten.',
+  privacyLink: 'Datenschutzhinweise', submit: 'Nachricht senden',
+  short: 'Gib eine Nachricht mit mindestens 10 Zeichen ein.',
+  sending: 'Deine Nachricht wird gesendet …', success: 'Danke! Deine Nachricht wurde gesendet.',
+  limit: 'Das Formular hat sein Versandlimit erreicht. Bitte versuche es später erneut.',
+  rejected: 'Deine Nachricht konnte nicht gesendet werden. Prüfe deine Angaben und versuche es erneut.',
+  unconfirmed: 'Der Versand konnte nicht bestätigt werden. Bitte versuche es später erneut.',
+} : {
+  preview: 'Email delivery is disabled in this preview.',
+  email: 'Your email', message: 'Message',
+  trap: 'Leave this field empty', privacy: 'We use your email to reply to your message.',
+  privacyLink: 'privacy notice', submit: 'Send message',
+  short: 'Enter a message of at least 10 characters.',
+  sending: 'Sending your message…', success: 'Thanks. Your message was submitted.',
+  limit: 'The contact form has reached its submission limit. Please try again later.',
+  rejected: 'We could not submit your message. Check your details and try again.',
+  unconfirmed: 'We could not confirm submission. Please try again later.',
+};
+---
+{!endpoint && <p class="notice" id="contact-preview">{copy.preview}</p>}
+<form class="surface form-panel contact-form" data-contact-form method="post" action={endpoint}
+  aria-describedby={endpoint ? 'contact-privacy' : 'contact-preview contact-privacy'}>
+  <label class="field">{copy.email}
+    <input type="email" name="email" autocomplete="email" maxlength="254" required />
+  </label>
+  <label class="field">{copy.message}
+    <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+  </label>
+  <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label={copy.trap} /></div>
+  <p class="muted" id="contact-privacy">{copy.privacy} {!german && "See our "}<a href={german ? '/de/datenschutz/' : '/privacy/'}>{copy.privacyLink}</a>{!german && "."}</p>
+  <button class="primary" type="submit" disabled={!endpoint}>{copy.submit}</button>
+  <p class="contact-status" role="status" aria-atomic="true"
+    data-short={copy.short} data-sending={copy.sending} data-success={copy.success}
+    data-limit={copy.limit} data-rejected={copy.rejected} data-unconfirmed={copy.unconfirmed}></p>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-contact-form][action]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type=submit]');
+  const status = form?.querySelector<HTMLElement>('[role=status]');
+
+  if (form && button && status) {
+    const say = (key: string) => { status.textContent = status.dataset[key] ?? ''; };
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const data = new FormData(form);
+      const message = String(data.get('message') ?? '').trim();
+      if (message.length < 10) {
+        say('short');
+        form.querySelector('textarea')?.focus();
+        return;
+      }
+      data.set('message', message);
+      button.disabled = true;
+      say('sending');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+          signal: AbortSignal.timeout(15000),
+        });
+        if (response.ok) {
+          form.reset();
+          say('success');
+        } else {
+          say(response.status === 429 ? 'limit' : 'rejected');
+        }
+      } catch {
+        say('unconfirmed');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

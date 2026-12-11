@@ -40,7 +40,14 @@ const germanFirstTools = {
 
 export const germanTools = { ...germanFirstTools, ...germanMoreTools };
 export const germanRoutes = Object.entries(germanTools).map(([slug, tool]) => ({ path: '/de/' + slug + '/', ...tool }));
-const languagePairs = [{ path: '/de/', english: '/' }, ...germanRoutes];
+export const germanMethodologyPath = '/de/berechnungsmethoden/';
+const languagePairs = [
+  { path: '/de/', english: '/' },
+  { path: germanMethodologyPath, english: '/methodology/' },
+  { path: '/de/kontakt/', english: '/contact/' },
+  { path: '/de/datenschutz/', english: '/privacy/' },
+  ...germanRoutes,
+];
 
 export function languagePair(path: string) {
   return languagePairs.find(pair => pair.path === path || pair.english === path);

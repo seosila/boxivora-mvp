@@ -1,69 +1,11 @@
 ---
+import ContactForm from '../components/ContactForm.astro';
 import Site from '../layouts/Site.astro';
-const formId = import.meta.env.BOXIVORA_FORMSPREE_ID?.trim();
-if (formId && !/^[a-z0-9]+$/i.test(formId)) {
-  throw new Error('BOXIVORA_FORMSPREE_ID must contain only the Formspree form ID.');
-}
-const endpoint = formId ? 'https://formspree.io/f/' + formId : undefined;
 ---
 <Site title="Contact" description="Send Boxivora questions, calculator feedback, and corrections." noindex>
   <article class="wrap reading info-page">
     <h1>Contact</h1>
     <p>Have a question or spotted a calculation issue? Send us the details below.</p>
-    {!endpoint && <p class="notice" id="contact-preview">Email delivery is disabled in this preview.</p>}
-    <form class="surface form-panel contact-form" data-contact-form method="post" action={endpoint} aria-describedby={endpoint ? 'contact-privacy' : 'contact-preview contact-privacy'}>
-      <label class="field">Your email
-        <input type="email" name="email" autocomplete="email" maxlength="254" required />
-      </label>
-      <label class="field">Message
-        <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
-      </label>
-      <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave this field empty" /></div>
-      <p class="muted" id="contact-privacy">We use your email to reply to your message. See our <a href="/privacy/">privacy notice</a>.</p>
-      <button class="primary" type="submit" disabled={!endpoint}>Send message</button>
-      <p class="contact-status" role="status" aria-atomic="true"></p>
-    </form>
+    <ContactForm />
   </article>
 </Site>
-<script>
-  const form = document.querySelector<HTMLFormElement>('form[data-contact-form][action]');
-  const button = form?.querySelector<HTMLButtonElement>('button[type=submit]');
-  const status = form?.querySelector<HTMLElement>('[role=status]');
-
-  if (form && button && status) {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (button.disabled) return;
-      const data = new FormData(form);
-      const message = String(data.get('message') ?? '').trim();
-      if (message.length < 10) {
-        status.textContent = 'Enter a message of at least 10 characters.';
-        form.querySelector('textarea')?.focus();
-        return;
-      }
-      data.set('message', message);
-      button.disabled = true;
-      status.textContent = 'Sending your message…';
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: data,
-          signal: AbortSignal.timeout(15000),
-        });
-        if (response.ok) {
-          form.reset();
-          status.textContent = 'Thanks. Your message was submitted.';
-        } else {
-          status.textContent = response.status === 429
-            ? 'The contact form has reached its submission limit. Please try again later.'
-            : 'We could not submit your message. Check your details and try again.';
-        }
-      } catch {
-        status.textContent = 'We could not confirm submission. Please try again later.';
-      } finally {
-        button.disabled = false;
-      }
-    });
-  }
-</script>
