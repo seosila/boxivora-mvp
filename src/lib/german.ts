@@ -46,6 +46,8 @@ const languagePairs = [
   { path: germanMethodologyPath, english: '/methodology/' },
   { path: '/de/kontakt/', english: '/contact/' },
   { path: '/de/datenschutz/', english: '/privacy/' },
+  { path: '/de/ueber-uns/', english: '/about/' },
+  { path: '/de/nutzungsbedingungen/', english: '/terms/' },
   ...germanRoutes,
 ];
 
