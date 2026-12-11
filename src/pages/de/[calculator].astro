@@ -1,13 +1,17 @@
 ---
 import GermanCalculator from '../../components/GermanCalculator';
+import GermanMoreCalculator from '../../components/GermanMoreCalculator';
 import Site from '../../layouts/Site.astro';
 import { germanRoutes, germanTools } from '../../lib/german';
 
 export function getStaticPaths() {
   return Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool } }));
 }
-const { tool } = Astro.props;
-const related = germanRoutes.filter(item => item.kind !== tool.kind);
+const { tool } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools] };
+const relatedPaths = 'related' in tool ? tool.related.map(slug => '/de/' + slug + '/') : [
+  '/de/quadratmeter-berechnen/', '/de/volumen-berechnen/', '/de/zylindervolumen-berechnen/', '/de/pool-rechner/',
+];
+const related = germanRoutes.filter(item => item.kind !== tool.kind && relatedPaths.includes(item.path));
 ---
 <Site german application title={tool.title} description={tool.description}>
   <div class="wrap tool-page">
@@ -15,7 +19,7 @@ const related = germanRoutes.filter(item => item.kind !== tool.kind);
       <a href="/de/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span>
     </nav>
     <div class="page-intro"><h1>{tool.title}</h1><p>{tool.description}</p></div>
-    <GermanCalculator kind={tool.kind} client:load />
+    {'related' in tool ? <GermanMoreCalculator kind={tool.kind} client:load /> : <GermanCalculator kind={tool.kind} client:load />}
     <article class="reading">
       {tool.sections.map(([title, copy]) => <section><h2>{title}</h2><p>{copy}</p></section>)}
       {tool.kind === 'volume' && <p>Für einen Zylinder kannst du im <a href="/de/zylindervolumen-berechnen/">Zylinderrechner direkt den Durchmesser eingeben</a>. Für ein Schwimmbecken mit Angabe der tatsächlichen Wassertiefe eignet sich der <a href="/de/pool-rechner/">Pool-Rechner</a>.</p>}

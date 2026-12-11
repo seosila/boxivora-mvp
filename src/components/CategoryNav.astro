@@ -1,10 +1,10 @@
 ---
 import { calculatorCategories } from '../lib/categories';
-import { germanRoutes } from '../lib/german';
+import { germanCategories } from '../lib/german';
 const { german = false } = Astro.props;
 const navLabel = german ? 'Rechner' : 'Calculator categories';
 const links = german
-  ? germanRoutes.map(tool => ({ href: tool.path, title: tool.kind === 'pool' ? 'Pool-Rechner' : tool.title }))
+  ? germanCategories.map(category => ({ href: '/de/#' + category.id, title: category.title }))
   : calculatorCategories.map(category => ({ href: '/#' + category.id, title: category.title }));
 ---
 <nav class="category-nav-desktop" aria-label={navLabel}>

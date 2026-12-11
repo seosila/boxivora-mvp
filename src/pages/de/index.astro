@@ -1,23 +1,27 @@
 ---
 import Site from '../../layouts/Site.astro';
-import { germanRoutes } from '../../lib/german';
+import { germanCategories } from '../../lib/german';
 ---
-<Site german title="Rechner für Fläche und Volumen" description="Kostenlose Rechner für Quadratmeter, Körpervolumen, Zylinder und Poolwasser. Mit Skizzen, Formeln und Beispielen.">
+<Site german title="Rechner für Fläche, Volumen und Maße" description="Kostenlose Rechner für Flächen, Volumen, Heimwerkerprojekte, Pools und Versand. Mit Skizzen und Rechenbeispielen.">
   <div class="wrap tool-page">
     <div class="page-intro">
-      <h1>Rechner für Fläche und Volumen</h1>
-      <p>Berechne Bodenflächen, das Volumen geometrischer Körper und die Wassermenge für deinen Pool. Zu jedem Rechner findest du eine Skizze und ein Rechenbeispiel.</p>
+      <h1>Rechner für Fläche, Volumen und Maße</h1>
+      <p>Berechne Bodenflächen und Materialbedarf, ermittle das Volumen von Becken und Behältern oder plane Verpackung und Versand.</p>
     </div>
-    <section id="rechner" aria-labelledby="rechner-title">
-      <h2 id="rechner-title">Rechner auswählen</h2>
-      <div class="german-tool-grid">
-        {germanRoutes.map(tool => (
-          <article class="surface tool-card">
-            <h3><a href={tool.path}>{tool.title}</a></h3>
-            <p>{tool.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div id="rechner">
+      {germanCategories.map(category => (
+        <section class="calculator-catalog" id={category.id} aria-labelledby={category.id + '-title'} tabindex="-1">
+          <h2 id={category.id + '-title'}>{category.title}</h2>
+          <div class="german-tool-grid">
+            {category.tools.map(tool => (
+              <article class="surface tool-card">
+                <h3><a href={tool.path}>{tool.title}</a></h3>
+                <p>{tool.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   </div>
 </Site>

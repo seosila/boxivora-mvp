@@ -1,4 +1,7 @@
-export const germanTools = {
+import { calculatorCategories } from './categories';
+import { germanMoreTools } from './german-more';
+
+const germanFirstTools = {
   'quadratmeter-berechnen': {
     kind: 'area', english: '/square-footage-calculator/', title: 'Quadratmeter berechnen',
     description: 'Berechne die Bodenfläche mehrerer Räume in m². Plane Verschnitt ein und ermittle, wie viele Pakete Bodenbelag du brauchst.',
@@ -35,9 +38,18 @@ export const germanTools = {
   },
 } as const;
 
+export const germanTools = { ...germanFirstTools, ...germanMoreTools };
 export const germanRoutes = Object.entries(germanTools).map(([slug, tool]) => ({ path: '/de/' + slug + '/', ...tool }));
 const languagePairs = [{ path: '/de/', english: '/' }, ...germanRoutes];
 
 export function languagePair(path: string) {
   return languagePairs.find(pair => pair.path === path || pair.english === path);
 }
+
+const germanCategoryNames = ['Fläche & Maße', 'Volumen', 'Haus & Garten', 'Pools & Tanks', 'Versand & Verpackung', 'Einheiten'];
+
+export const germanCategories = calculatorCategories.map((category, index) => ({
+  id: category.id,
+  title: germanCategoryNames[index],
+  tools: germanRoutes.filter(route => category.tools.some(tool => route.english === '/' + tool.slug + '/')),
+}));
