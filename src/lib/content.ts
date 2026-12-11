@@ -35,7 +35,7 @@ export const calculators = [
   {
     mode: 'aquarium', slug: 'aquarium-volume-calculator', title: 'Aquarium Volume Calculator', short: 'Aquarium volume', shape: 'aquarium',
     description: 'Calculate fish tank capacity in US gallons and liters. Estimate aquarium water volume after accounting for the waterline, substrate, and submerged decor.',
-    example: 'A rectangular fish tank measuring 20 × 10 × 12 inches inside holds 10.39 US gallons to the rim. With 11 inches of water depth from the bottom and a 1-inch substrate layer treated as solid, the estimated water volume is 8.66 US gallons before decor.',
+    example: 'For a rectangular fish tank measuring 20 × 10 × 12 inches inside, compare three results. Full capacity to the rim is 10.39 US gallons (20 × 10 × 12 ÷ 231). At 11 inches of water depth measured from the bottom, the volume to the waterline is 9.52 US gallons. Subtract a 1-inch substrate layer treated as solid for an estimated 8.66 US gallons of water before accounting for decor.',
     guidance: 'Measure between the inside faces of the glass. For a cylindrical aquarium, measure across the inside at the widest point to get the diameter.',
   },
   {

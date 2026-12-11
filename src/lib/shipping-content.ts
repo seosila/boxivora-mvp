@@ -18,7 +18,7 @@ export const shippingCalculators = [
   {
     mode: 'shipping', kind: 'box-volume', slug: 'box-volume-calculator', title: 'Box Volume Calculator', shape: 'prism',
     description: 'Calculate the volume of a box in cubic inches, feet, yards, meters, and liters from its length, width, and height.',
-    example: 'A box measuring 24 × 12 × 18 in has a volume of 5,184 cubic inches, or 3 cubic feet.',
+    example: 'A box measuring 24 × 12 × 18 in on the outside occupies 5,184 cubic inches, or 3 cubic feet. If the same box measures 23 × 11 × 17 in inside, its usable capacity is 4,301 cubic inches, or about 2.49 cubic feet.',
     guidance: 'Use inside measurements for capacity and outside measurements to estimate the space occupied by one box.',
     formulaTitle: 'How to find the volume of a box',
     formulaNote: 'Multiply length × width × height, with the three lengths expressed in the same unit. A cubic foot equals 1,728 cubic inches. A cubic meter equals 1,000 liters.',
