@@ -1,31 +1,38 @@
 ---
 import Site from '../layouts/Site.astro';
 import Diagram from '../components/Diagram';
-import { calculators } from '../lib/content';
+import { calculatorCategories } from '../lib/categories';
 ---
-<Site title="Volume, Area & Size Calculators" description="Free visual calculators for square footage, volume, and cubic feet. Plan flooring, measure containers, and size boxes with US customary or metric units.">
+<Site title="Volume, Area & Size Calculators" description="Free visual calculators for area, volume, home projects, water capacity, and shipping. Measure in US customary or metric units.">
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <h1>Volume, area &amp;<br />size calculators</h1>
-        <p>Measure rooms, containers, and boxes. Get square footage, material quantities, and cubic volume from the dimensions you have.</p>
+        <p><strong>Measure. Calculate. Visualize.</strong><br />Free visual calculators for measurements, spaces, materials and everyday projects.</p>
         <a class="primary" href="#calculators">Choose a calculator <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true"><img src="/measurement.svg" width="520" height="340" alt="" /></div>
     </div>
   </section>
-  {[
-    { id: 'calculators', title: 'Choose a calculator', tools: calculators.filter(tool => tool.mode !== 'geometry' && tool.mode !== 'shipping') },
-    { id: 'geometry', title: 'Geometry calculators', tools: calculators.filter(tool => tool.mode === 'geometry') },
-    { id: 'shipping', title: 'Packaging & Shipping calculators', tools: calculators.filter(tool => tool.mode === 'shipping') },
-  ].map(section => <section id={section.id} class="wrap tool-section">
-    <h2>{section.title}</h2>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {section.tools.map(tool => <article class="surface tool-card">
-        <div class="technical"><Diagram shape={tool.shape} /></div>
-        <h3><a href={'/' + tool.slug + '/'}>{tool.title} <span aria-hidden="true">↗</span></a></h3>
-        <p>{tool.description}</p>
-      </article>)}
-    </div>
-  </section>)}
+  <div id="calculators" class="wrap calculator-catalog">
+    {calculatorCategories.map(section => <section id={section.id} class="catalog-section" tabindex="-1" aria-labelledby={section.id + '-heading'}>
+      {section.id === 'volume' && <span id="geometry"></span>}
+      <h2 id={section.id + '-heading'}>{section.title}</h2>
+      <div>
+        {section.id === 'unit-converters' && <p class="muted catalog-note">These calculators include conversions between US customary and metric volume units.</p>}
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {section.tools.map(tool => <article class:list={['surface', 'tool-card', { 'solo-tool': section.tools.length === 1 }]}>
+            <div class="technical"><Diagram shape={tool.shape} /></div>
+            <div>
+              <h3><a href={'/' + tool.slug + '/'}>{tool.title} <span aria-hidden="true">↗</span></a></h3>
+              <p>{tool.description}</p>
+            </div>
+          </article>)}
+        </div>
+        {section.related.length > 0 && <ul class="catalog-links">
+          {section.related.map(link => <li><a href={link.href}>{link.title}</a></li>)}
+        </ul>}
+      </div>
+    </section>)}
+  </div>
 </Site>

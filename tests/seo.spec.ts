@@ -5,7 +5,7 @@ test('unknown paths return a real 404 with recovery links and no canonical', asy
   const response = await page.goto('/seo-preview-missing-page/');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page not found', level: 1 })).toBeVisible();
-  await expect(page.getByRole('main').getByRole('link', { name: 'Geometry calculators' })).toHaveAttribute('href', '/#geometry');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Volume and capacity calculators' })).toHaveAttribute('href', '/#volume');
   await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, nofollow');
 });

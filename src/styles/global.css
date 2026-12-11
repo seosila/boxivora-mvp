@@ -13,7 +13,29 @@ a { text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid #087f71; outline-offset: 4px; }
 .skip { position: absolute; top: .65rem; left: 1rem; z-index: 5; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
 .skip:focus { transform: none; }
-.site-header { background: white; border-bottom: 1px solid #ddd7ca; }
+.site-header { position: relative; z-index: 3; background: white; border-bottom: 1px solid #ddd7ca; }
+.site-header .header-inner { padding-block: .6rem; }
+.site-header .category-nav-desktop { display: none; }
+.category-nav-mobile summary {
+  display: flex; align-items: center; gap: .55rem; min-height: 44px; padding: .35rem .7rem;
+  border: 1px solid #dcd5c7; border-radius: .4rem; cursor: pointer; font-weight: 720; list-style: none;
+}
+.category-nav-mobile summary::-webkit-details-marker { display: none; }
+.category-nav-mobile[open] summary, .category-nav-mobile summary:hover { background: #f4f1eb; }
+.menu-icon { display: inline-block; width: 1rem; height: .75rem; border-block: 2px solid currentColor; position: relative; }
+.menu-icon::after { position: absolute; inset: 50% 0 auto; border-top: 2px solid currentColor; transform: translateY(-50%); content: ""; }
+.category-nav-mobile nav {
+  position: absolute; inset: 100% 0 auto; display: grid; gap: 0; max-height: 75dvh; overflow-y: auto;
+  padding: .25rem max(1rem, calc((100% - 1120px) / 2)) .55rem; background: white;
+  border-block: 1px solid #ddd7ca; box-shadow: 0 .45rem .8rem #172c3c1a;
+}
+.category-nav-mobile nav a { display: flex; align-items: center; min-height: 44px; padding: .45rem .35rem; }
+.category-nav-mobile nav a + a { border-top: 1px solid #eee9df; }
+@media (min-width: 1000px) {
+  .site-header .header-inner { padding-block: .9rem; }
+  .site-header .category-nav-desktop { display: flex; gap: .4rem 1rem; font-size: .94rem; }
+  .category-nav-mobile { display: none; }
+}
 .header-inner, .footer-inner { display: flex; gap: .75rem 2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 1rem; }
 .brand { display: inline-flex; gap: .5rem; align-items: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; }
 nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-weight: 650; }
@@ -29,13 +51,28 @@ h3 { font-size: 1.25rem; }
 .hero p { color: #e7e4dc; }
 .hero-art { border: 1px solid #8e765a; background: #20394c; border-radius: .65rem; overflow: hidden; }
 .hero-art img { width: 100%; height: auto; }
-.tool-section, .tool-page, .info-page { padding-block: clamp(2rem, 5vw, 4rem); }
+.tool-page, .info-page { padding-block: clamp(2rem, 5vw, 4rem); }
 .tool-breadcrumb { gap: .35rem .55rem; margin-bottom: 1rem; font-size: .9rem; }
 .tool-breadcrumb a { text-decoration: underline; }
 .volume-formula-table { overflow-x: auto; margin-block: .9rem; }
 .volume-formula-table table { width: 100%; min-width: 29rem; border-collapse: collapse; }
 .volume-formula-table th, .volume-formula-table td { border-bottom: 1px solid #c9c2b5; padding: .5rem; text-align: left; }
-.tool-section h2 { margin-bottom: 1.25rem; }
+.calculator-catalog { padding-block: .75rem 2rem; }
+.catalog-section { position: relative; display: grid; gap: 1rem; padding-block: 1.5rem; scroll-margin-top: 1rem; }
+.catalog-section + .catalog-section { border-top: 1px solid #ddd7ca; }
+.catalog-section > [id="geometry"] { position: absolute; top: 0; }
+.catalog-section h2 { margin: 0; }
+.catalog-section > div { min-width: 0; }
+.catalog-note { margin-bottom: .8rem; }
+.catalog-links { display: grid; gap: .35rem; margin-top: .75rem; }
+.catalog-links a { text-decoration: underline; }
+@media (min-width: 640px) {
+  .solo-tool { grid-column: 1 / -1; display: grid; gap: 1rem; grid-template-columns: minmax(110px, 11rem) 1fr; align-items: center; }
+  .solo-tool h3 { margin-top: 0; }
+}
+@media (min-width: 900px) {
+  .catalog-section { grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+}
 .surface { background: white; border: 1px solid #dcd5c7; border-radius: .8rem; }
 .tool-card { padding: 1rem; }
 .tool-card h3 { margin: 1rem 0 .5rem; }

@@ -44,8 +44,8 @@ test('rectangular prism accepts mixed lengths and changes the cubic result unit'
 
 test('homepage links to the four geometry calculators together', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Geometry', exact: true }).click();
-  await expect(page).toHaveURL(/#geometry$/);
+  await page.getByRole('link', { name: 'Volume & Capacity', exact: true }).click();
+  await expect(page).toHaveURL(/#volume$/);
   for (const shape of ['Cylinder', 'Sphere', 'Cone', 'Rectangular Prism']) {
     await expect(page.getByRole('link', { name: shape + ' Volume Calculator', exact: true })).toBeVisible();
   }

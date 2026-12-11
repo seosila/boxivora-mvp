@@ -1,0 +1,29 @@
+---
+import { calculatorCategories } from '../lib/categories';
+---
+<nav class="category-nav-desktop" aria-label="Calculator categories">
+  {calculatorCategories.map(category => <a href={'/#' + category.id}>{category.title}</a>)}
+</nav>
+<details class="category-nav-mobile" data-category-menu>
+  <summary><span class="menu-icon" aria-hidden="true"></span> Menu</summary>
+  <nav aria-label="Calculator categories">
+    {calculatorCategories.map(category => <a href={'/#' + category.id}>{category.title}</a>)}
+  </nav>
+</details>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-category-menu]');
+  menu?.addEventListener('click', event => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link) return;
+    menu.open = false;
+    if (link.pathname === location.pathname && link.hash) {
+      document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+    }
+  });
+  menu?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

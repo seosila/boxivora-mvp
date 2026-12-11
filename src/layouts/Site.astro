@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { calculators } from '../lib/content';
+import CategoryNav from '../components/CategoryNav.astro';
 const { title, metaTitle = title, description, noindex = false, application = false, notFound = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const home = new URL('/', Astro.site).href;
@@ -51,11 +51,7 @@ const schema = application ? {
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="" />Boxivora</a>
-    <nav aria-label="Calculators">
-      {calculators.filter(tool => tool.mode !== 'geometry' && tool.mode !== 'shipping').map(tool => <a href={'/' + tool.slug + '/'} aria-current={Astro.url.pathname === '/' + tool.slug + '/' ? 'page' : undefined}>{tool.short}</a>)}
-      <a href="/#geometry">Geometry</a>
-      <a href="/#shipping">Packaging &amp; Shipping</a>
-    </nav>
+    <CategoryNav />
   </div></header>
   <main id="main" tabindex="-1"><slot /></main>
   <footer><div class="wrap footer-inner">

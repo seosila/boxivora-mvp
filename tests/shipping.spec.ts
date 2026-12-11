@@ -33,7 +33,7 @@ test('dimensional weight changes units, resets the divisor and handles rounding'
 
 test('homepage links to the packaging and shipping calculators together', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Packaging & Shipping', exact: true }).click();
+  await page.getByRole('link', { name: 'Shipping & Packaging', exact: true }).click();
   await expect(page).toHaveURL(/#shipping$/);
   for (const title of ['CBM', 'Dimensional Weight', 'Box Volume', 'Pallet', 'Box Size', 'Box Packing']) {
     await expect(page.getByRole('link', { name: title + ' Calculator', exact: true })).toBeVisible();
