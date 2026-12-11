@@ -30,8 +30,8 @@ Run browser tests on the default preview build. Tests cover calculations, respon
 
 1. Approve the page wording, branding, and calculator behavior. The floor allowance defaults to 10% and can be edited per project.
 2. Connect a dedicated Boxivora form in Formspree and approve the privacy notice.
-3. Approve a production hosting target, source repository destination, and domain change before connecting the domain. The source repository is private and has no deployment configuration.
-4. After approval, set `BOXIVORA_INDEXABLE=true` in the production build environment. The default build has `noindex, nofollow`. Contact and privacy carry `noindex` even with the production flag.
+3. Approve a production hosting target, source repository destination, and domain change before connecting the domain. The source repository is private. Cloudflare Pages uses direct upload for the boxivora-preview project.
+4. After approval, set `BOXIVORA_INDEXABLE=true` in the production build environment. The default build has `noindex, nofollow`. Contact and privacy carry `noindex` even with the production flag. Cloudflare Pages applies the host-specific rules in `public/_headers` to keep pages.dev and www out of search. The canonical host is https://boxivora.com.
 5. Verify the approved deployment, HTTPS and redirects, then submit `https://boxivora.com/sitemap.xml` in Search Console if desired.
 
 No hosting, tracking, paid services, or DNS changes are required for local review.
