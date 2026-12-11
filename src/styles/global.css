@@ -74,6 +74,8 @@ footer { border-top: 1px solid #dcd5c7; background: white; }
 
 .measurement-fields { display: grid; gap: 1rem; border: 0; padding: 0; }
 
+.shipping-check { display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-start; gap: .55rem; }
+.shipping-check input { flex: 0 0 auto; width: 1.15rem; min-height: 1.15rem; margin-top: .2rem; }
 .contact-form { margin-top: 1.25rem; }
 .contact-form textarea { width: 100%; padding: .55rem; background: white; border: 1px solid #78878d; border-radius: .35rem; resize: vertical; font-weight: 450; }
 .contact-form p { margin: 0; }

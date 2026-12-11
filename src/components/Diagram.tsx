@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { shapes, type Shape } from '../lib/math';
 
 const artwork = {
+  pallet: 'M40 95l67-45 114 28-68 47z M40 95v13l112 28 69-46V78 M73 104v12m44-1v12m64-21v12 M66 77l115 29 M85 64l115 29 M81 105l68-45 M117 116l70-47',
   slab: 'M40 77h128v29H40z M40 77l42-34h136v28l-50 35 M168 77l50-34',
   column: 'M62 43a65 18 0 1 0 130 0a65 18 0 1 0-130 0 M62 43v79a65 18 0 0 0 130 0V43 M62 43h130',
   aquarium: 'M49 32v90h162V32 M49 53h162 M49 103h162 M70 103l11-12 10 12 M138 103l13-18 17 18',
@@ -16,6 +17,7 @@ const artwork = {
   pyramid: 'M55 108l110 24 48-38-110-24z M55 108l73-86 85 72 M165 132l-37-110-25 48 M128 22v79',
 };
 const descriptions = {
+  pallet: 'Rectangular pallet deck with a footprint and supporting runners.',
   slab: 'Rectangular concrete pour with length and width at the top and vertical thickness along the edge.',
   column: 'Cylinder with the diameter measured all the way across the circular top and the height measured between the bases.',
   aquarium: 'Side view of a fish tank showing the waterline, substrate bed, and submerged decor.',
@@ -30,12 +32,12 @@ const descriptions = {
   pyramid: 'Pyramid with rectangular base and perpendicular height from the base to the tip.',
 };
 
-export default function Diagram({ shape, diameter = false }: { diameter?: boolean; shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' | 'slab' | 'column' }) {
+export default function Diagram({ shape, diameter = false }: { diameter?: boolean; shape: Shape | 'area' | 'pool' | 'tank' | 'aquarium' | 'slab' | 'column' | 'pallet' }) {
   const id = useId();
   const diameterLines = { cylinder: 'M62 43h65', sphere: 'M72 85h55', cone: 'M67 118h60' };
   const diameterLine = diameter && (shape === 'cylinder' || shape === 'sphere' || shape === 'cone') ? diameterLines[shape] : '';
   return <svg viewBox="0 0 260 155" role="img" aria-labelledby={id + '-title'} aria-describedby={id + '-desc'} className="diagram">
-    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shape === 'aquarium' ? 'Aquarium water and substrate diagram' : shape === 'slab' ? 'Rectangular concrete pour' : shape === 'column' ? 'Round concrete pour' : shapes[shape].name}</title>
+    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shape === 'pool' ? 'Pool waterline plan' : shape === 'tank' ? 'Horizontal tank diagram' : shape === 'aquarium' ? 'Aquarium water and substrate diagram' : shape === 'slab' ? 'Rectangular concrete pour' : shape === 'column' ? 'Round concrete pour' : shape === 'pallet' ? 'Pallet deck diagram' : shapes[shape].name}</title>
     <desc id={id + '-desc'}>{diameterLine ? 'The diameter line runs across the circle through its center.' : descriptions[shape]} Dimensions are illustrative.</desc>
     <path d={artwork[shape] + (diameterLine ? ' ' + diameterLine : '')} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
   </svg>;

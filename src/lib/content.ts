@@ -1,4 +1,5 @@
 import { geometryCalculators } from './geometry-content';
+import { shippingCalculators } from './shipping-content';
 
 export const calculators = [
   {
@@ -44,4 +45,5 @@ export const calculators = [
     guidance: 'Measure the space the concrete will fill. For a round column or post hole, measure across the center for the inside diameter, then measure the height or depth.',
   },
   ...geometryCalculators,
+  ...shippingCalculators,
 ] as const;

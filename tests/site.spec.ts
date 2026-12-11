@@ -56,7 +56,7 @@ test('totals multiple items with mixed units and quantity', async ({ page }) => 
   await expect(page.getByRole('status')).toContainText('8 ft³');
 });
 
-for (const path of ['/', '/square-footage-calculator/', '/volume-calculator/', '/cubic-feet-calculator/', '/pool-volume-calculator/', '/tank-volume-calculator/', '/aquarium-volume-calculator/', '/concrete-volume-calculator/', '/cylinder-volume-calculator/', '/sphere-volume-calculator/', '/cone-volume-calculator/', '/rectangular-prism-volume-calculator/', '/methodology/', '/privacy/', '/contact/']) {
+for (const path of ['/', '/square-footage-calculator/', '/volume-calculator/', '/cubic-feet-calculator/', '/pool-volume-calculator/', '/tank-volume-calculator/', '/aquarium-volume-calculator/', '/concrete-volume-calculator/', '/cylinder-volume-calculator/', '/sphere-volume-calculator/', '/cone-volume-calculator/', '/rectangular-prism-volume-calculator/', '/cbm-calculator/', '/dimensional-weight-calculator/', '/box-volume-calculator/', '/pallet-calculator/', '/box-size-calculator/', '/box-packing-calculator/', '/methodology/', '/privacy/', '/contact/']) {
   test('mobile accessibility and preview metadata at ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(path);
@@ -75,7 +75,7 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   const xml = await request.get('/sitemap.xml');
   expect(xml.ok()).toBe(true);
   const sitemap = await xml.text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(13);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(19);
   expect(sitemap).toContain('/cubic-feet-calculator/');
   expect(sitemap).toContain('/pool-volume-calculator/');
   expect(sitemap).toContain('/tank-volume-calculator/');
@@ -83,6 +83,9 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   expect(sitemap).toContain('/concrete-volume-calculator/');
   for (const shape of ['cylinder', 'sphere', 'cone', 'rectangular-prism']) {
     expect(sitemap).toContain('/' + shape + '-volume-calculator/');
+  }
+  for (const slug of ['cbm', 'dimensional-weight', 'box-volume', 'pallet', 'box-size', 'box-packing']) {
+    expect(sitemap).toContain('/' + slug + '-calculator/');
   }
   expect(sitemap).not.toMatch(/privacy|contact/);
 });

@@ -15,8 +15,9 @@ import { calculators } from '../lib/content';
     </div>
   </section>
   {[
-    { id: 'calculators', title: 'Choose a calculator', tools: calculators.filter(tool => tool.mode !== 'geometry') },
+    { id: 'calculators', title: 'Choose a calculator', tools: calculators.filter(tool => tool.mode !== 'geometry' && tool.mode !== 'shipping') },
     { id: 'geometry', title: 'Geometry calculators', tools: calculators.filter(tool => tool.mode === 'geometry') },
+    { id: 'shipping', title: 'Packaging & Shipping calculators', tools: calculators.filter(tool => tool.mode === 'shipping') },
   ].map(section => <section id={section.id} class="wrap tool-section">
     <h2>{section.title}</h2>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
