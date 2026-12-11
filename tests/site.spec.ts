@@ -28,7 +28,7 @@ test('estimates square footage, allowance, packs and cost across rooms', async (
 
 test('changes volume shape and converts its result', async ({ page }) => {
   await page.goto('/volume-calculator/');
-  await page.getByLabel('Shape').selectOption('cylinder');
+  await page.locator('form').getByLabel('Shape').selectOption('cylinder');
   await expect(page.getByRole('img', { name: 'Cylinder' })).toBeVisible();
   await page.getByLabel('Radius').fill('2');
   await page.getByLabel('Height').fill('3');

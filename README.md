@@ -41,3 +41,7 @@ No hosting, tracking, paid services, or DNS changes are required for local revie
 The dedicated Boxivora Contact form uses Formspree ID `mgayayny`. Set `BOXIVORA_FORMSPREE_ID=mgayayny` in the hosting build environment or in an ignored local `.env.local` file. Omit the variable to disable delivery on a preview. Manage the notification recipient in Formspree and verify an approved preview submission reaches the inbox before launch.
 
 Browser delivery tests intercept requests locally. To exercise them, set `BOXIVORA_FORMSPREE_ID=boxivoratest` for both the build and browser test command. Afterwards, remove the dummy variable before rebuilding a shareable preview.
+
+## Cloudflare canonical redirect
+
+The Pages output includes the root 404.html. The `cloudflare/www-redirect.json` file describes a Cloudflare zone Single Redirect and is applied separately from a Pages upload, as an additional rule in the existing redirect ruleset. It matches only www.boxivora.com and issues a permanent redirect to https://boxivora.com with the same path and query string. Activate it with the approved release. Verify the header and destination for a www URL with a query and check that the corresponding apex URL still serves the page.

@@ -1,0 +1,15 @@
+{
+  "description": "Redirect www.boxivora.com to the canonical hostname",
+  "expression": "http.host eq \"www.boxivora.com\"",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 301,
+      "target_url": {
+        "expression": "concat(\"https://boxivora.com\", http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  },
+  "enabled": true
+}

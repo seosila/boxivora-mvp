@@ -1,0 +1,21 @@
+---
+import { shapes } from '../lib/math';
+const shapeLinks = {
+  prism: '/rectangular-prism-volume-calculator/',
+  cylinder: '/cylinder-volume-calculator/',
+  sphere: '/sphere-volume-calculator/',
+  cone: '/cone-volume-calculator/',
+} as const;
+---
+<h2>Which volume formula should I use?</h2>
+<p>Choose the shape that matches the object. Use the same length unit for all measurements in this calculator and select the cubic unit separately. The linked shape calculators let you use a different unit for each dimension.</p>
+<div class="volume-formula-table" role="region" aria-label="Volume formulas by shape" tabindex="0">
+  <table>
+    <thead><tr><th scope="col">Shape</th><th scope="col">Measurements</th><th scope="col">Volume formula</th></tr></thead>
+    <tbody>{Object.entries(shapes).map(([key, shape]) => <tr>
+      <th scope="row">{key in shapeLinks ? <a href={shapeLinks[key as keyof typeof shapeLinks]}>{shape.name} volume</a> : shape.name}</th>
+      <td>{shape.dimensions.join(', ')}</td><td>{shape.formula}</td>
+    </tr>)}</tbody>
+  </table>
+</div>
+<p>For a horizontal cylinder that is only partly filled, use the <a href="/tank-volume-calculator/">tank volume calculator</a> to account for the curved bottom.</p>

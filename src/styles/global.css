@@ -30,6 +30,11 @@ h3 { font-size: 1.25rem; }
 .hero-art { border: 1px solid #8e765a; background: #20394c; border-radius: .65rem; overflow: hidden; }
 .hero-art img { width: 100%; height: auto; }
 .tool-section, .tool-page, .info-page { padding-block: clamp(2rem, 5vw, 4rem); }
+.tool-breadcrumb { gap: .35rem .55rem; margin-bottom: 1rem; font-size: .9rem; }
+.tool-breadcrumb a { text-decoration: underline; }
+.volume-formula-table { overflow-x: auto; margin-block: .9rem; }
+.volume-formula-table table { width: 100%; min-width: 29rem; border-collapse: collapse; }
+.volume-formula-table th, .volume-formula-table td { border-bottom: 1px solid #c9c2b5; padding: .5rem; text-align: left; }
 .tool-section h2 { margin-bottom: 1.25rem; }
 .surface { background: white; border: 1px solid #dcd5c7; border-radius: .8rem; }
 .tool-card { padding: 1rem; }
