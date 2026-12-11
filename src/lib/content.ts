@@ -1,0 +1,20 @@
+export const calculators = [
+  {
+    mode: 'area', slug: 'square-footage-calculator', title: 'Square Footage Calculator', short: 'Square footage', shape: 'area',
+    description: 'Calculate square footage for multiple rooms using feet and inches. Add a material allowance and estimate whole packs and cost.',
+    example: 'A 12 ft 6 in × 10 ft room is 125 sq ft. With a 10% allowance, plan for 137.5 sq ft. At 23 sq ft per pack, buy 6 packs.',
+    guidance: 'Split an L-shaped room into nonoverlapping rectangles and add each as a room. Enter the coverage printed on your product’s packaging and select an allowance based on the layout and the manufacturer’s guidance.',
+  },
+  {
+    mode: 'volume', slug: 'volume-calculator', title: 'Volume Calculator', short: 'Volume', shape: 'cylinder',
+    description: 'Find the volume of six common shapes and convert the result between US customary and metric cubic units.',
+    example: 'A cylinder with a radius of 2 ft and a height of 3 ft holds 12π cubic feet, or about 37.6991 ft³.',
+    guidance: 'Enter the inside dimensions when calculating capacity. For a circle, divide the diameter by two to get the radius. Use perpendicular height for cones and pyramids.',
+  },
+  {
+    mode: 'cubic', slug: 'cubic-feet-calculator', title: 'Cubic Feet Calculator', short: 'Cubic feet', shape: 'prism',
+    description: 'Calculate cubic feet for multiple boxes or objects, mix inches, feet, yards, centimeters, and meters, and multiply by quantity.',
+    example: 'A box measuring 24 in × 1 ft × 30.48 cm is 2 cubic feet. Three identical boxes occupy 6 cubic feet in total.',
+    guidance: 'Use outside dimensions for packing or shipping estimates. Each result assumes a rectangular box. For irregular objects, using the widest points gives the volume of a bounding box.',
+  },
+] as const;

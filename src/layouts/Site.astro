@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { calculators } from '../lib/content';
+const { title, description, noindex = false, application = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = title + ' | Boxivora';
+const indexable = import.meta.env.BOXIVORA_INDEXABLE === 'true' && !noindex;
+const schema = application ? {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: title, description,
+  url: canonical, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+} : null;
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+  {!indexable && <meta name="robots" content="noindex, nofollow" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Boxivora" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="" />Boxivora</a>
+    <nav aria-label="Calculators">
+      {calculators.map(tool => <a href={'/' + tool.slug + '/'} aria-current={Astro.url.pathname === '/' + tool.slug + '/' ? 'page' : undefined}>{tool.short}</a>)}
+    </nav>
+  </div></header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer><div class="wrap footer-inner">
+    <a class="brand" href="/"><img src="/mark.svg" width="26" height="26" alt="" />Boxivora</a>
+    <nav aria-label="Site information"><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>
+  </div></footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import Diagram from '../components/Diagram';
+import { calculators } from '../lib/content';
+---
+<Site title="Volume, Area & Size Calculators" description="Free visual calculators for square footage, volume, and cubic feet. Plan flooring, measure containers, and size boxes with US customary or metric units.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Volume, area &amp;<br />size calculators</h1>
+        <p>Measure rooms, containers, and boxes. Get square footage, material quantities, and cubic volume from the dimensions you have.</p>
+        <a class="primary" href="#calculators">Choose a calculator <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="/measurement.svg" width="520" height="340" alt="" /></div>
+    </div>
+  </section>
+  <section id="calculators" class="wrap tool-section">
+    <h2>Choose a calculator</h2>
+    <div class="grid gap-5 md:grid-cols-3">
+      {calculators.map(tool => <article class="surface tool-card">
+        <div class="technical"><Diagram shape={tool.shape} /></div>
+        <h3><a href={'/' + tool.slug + '/'}>{tool.title} <span aria-hidden="true">↗</span></a></h3>
+        <p>{tool.description}</p>
+      </article>)}
+    </div>
+  </section>
+</Site>

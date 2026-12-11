@@ -1,0 +1,18 @@
+---
+import Site from '../layouts/Site.astro';
+import { shapes } from '../lib/math';
+---
+<Site title="Calculator Methodology" description="Learn how Boxivora converts dimensions, calculates area and volume, and rounds material pack estimates.">
+  <article class="wrap reading info-page">
+    <h1>Calculator methodology</h1>
+    <h2>Length and area</h2>
+    <p>One foot equals 12 inches and exactly 0.3048 meters. One yard equals 3 feet. To combine feet and inches, divide the inches by 12 and add the feet. The area calculator multiplies the converted dimensions for each rectangular room and sums the room areas.</p>
+    <h2>Materials and packs</h2>
+    <p>Multiply the measured area by 1 plus the allowance divided by 100. Divide the adjusted area by pack coverage and round up to a whole pack. The estimate multiplies whole packs by the price you enter. Include taxes, freight, and product-specific requirements separately.</p>
+    <h2>Volume formulas</h2>
+    <dl>{Object.values(shapes).map(shape => <div><dt>{shape.name}</dt><dd>{shape.formula}</dd></div>)}</dl>
+    <p>The cubic feet calculator uses the rectangular-prism formula. Each dimension is converted to feet before multiplication. Each item group’s volume is multiplied by its quantity and the item groups are added.</p>
+    <h2>Cubic conversion and rounding</h2>
+    <p>A cubic conversion cubes the linear conversion factor. For example, 1 ft³ equals 1,728 in³. Calculations use unrounded intermediate values and display up to four decimal places, with scientific notation for very small or large quantities. Pack estimates account for floating-point error near whole numbers. Currency estimates are shown to the nearest cent.</p>
+  </article>
+</Site>

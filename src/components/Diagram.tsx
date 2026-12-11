@@ -1,0 +1,30 @@
+import { useId } from 'react';
+import { shapes, type Shape } from '../lib/math';
+
+const artwork = {
+  area: 'M49 32H199V117H49Z M49 127v10m150-10v10M49 132h150 M209 32h10m-10 85h10m-5-85v85',
+  prism: 'M47 54h124v75H47z M47 54l42-31h124v75l-42 31 M171 54l42-31 M89 23v75h124 M47 129l42-31',
+  cube: 'M65 55h95v78H65z M65 55l36-31h95v78l-36 31 M160 55l36-31 M101 24v78h95 M65 133l36-31',
+  cylinder: 'M62 43a65 18 0 1 0 130 0a65 18 0 1 0-130 0 M62 43v79a65 18 0 0 0 130 0V43 M127 43h65',
+  sphere: 'M72 85a55 55 0 1 0 110 0a55 55 0 1 0-110 0 M72 85a55 17 0 1 0 110 0a55 17 0 1 0-110 0 M127 85h55',
+  cone: 'M67 118a60 16 0 1 0 120 0a60 16 0 1 0-120 0 M67 118l60-95 60 95 M127 23v95h60',
+  pyramid: 'M55 108l110 24 48-38-110-24z M55 108l73-86 85 72 M165 132l-37-110-25 48 M128 22v79',
+};
+const descriptions = {
+  area: 'Rectangle with length and width marked along adjacent edges.',
+  prism: 'Box with length, width, and height along three edges.',
+  cube: 'Box with three equal edge lengths.',
+  cylinder: 'Cylinder with radius measured from the center of the circular top and height between the bases.',
+  sphere: 'Sphere with radius measured from its center to its surface.',
+  cone: 'Cone with radius measured along the circular base and perpendicular height from the base to the tip.',
+  pyramid: 'Pyramid with rectangular base and perpendicular height from the base to the tip.',
+};
+
+export default function Diagram({ shape }: { shape: Shape | 'area' }) {
+  const id = useId();
+  return <svg viewBox="0 0 260 155" role="img" aria-labelledby={id + '-title'} aria-describedby={id + '-desc'} className="diagram">
+    <title id={id + '-title'}>{shape === 'area' ? 'Rectangular room plan' : shapes[shape].name}</title>
+    <desc id={id + '-desc'}>{descriptions[shape]} Dimensions are illustrative.</desc>
+    <path d={artwork[shape]} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" fill="none" />
+  </svg>;
+}

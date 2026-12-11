@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #172c3c;
+  --color-kraft: #b48b56;
+  --color-sand: #f4f1eb;
+}
+:root { color: #172c3c; background: #f4f1eb; font-family: system-ui, sans-serif; line-height: 1.6; }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+a { text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #087f71; outline-offset: 4px; }
+.skip { position: absolute; top: .65rem; left: 1rem; z-index: 5; padding: .5rem 1rem; background: white; transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.site-header { background: white; border-bottom: 1px solid #ddd7ca; }
+.header-inner, .footer-inner { display: flex; gap: .75rem 2rem; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 1rem; }
+.brand { display: inline-flex; gap: .5rem; align-items: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -.04em; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-weight: 650; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+.hero { background: #172c3c; color: white; }
+.hero-grid { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 6rem); }
+.hero h1 { font-size: clamp(2.65rem, 7vw, 5.2rem); }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; font-weight: 780; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.25rem; }
+.hero p, .page-intro p { margin-block: 1rem 1.5rem; max-width: 46ch; font-size: 1.12rem; }
+.hero p { color: #e7e4dc; }
+.hero-art { border: 1px solid #8e765a; background: #20394c; border-radius: .65rem; overflow: hidden; }
+.hero-art img { width: 100%; height: auto; }
+.tool-section, .tool-page, .info-page { padding-block: clamp(2rem, 5vw, 4rem); }
+.tool-section h2 { margin-bottom: 1.25rem; }
+.surface { background: white; border: 1px solid #dcd5c7; border-radius: .8rem; }
+.tool-card { padding: 1rem; }
+.tool-card h3 { margin: 1rem 0 .5rem; }
+.tool-card a:hover, .reading a { text-decoration: underline; }
+.tool-card p, .muted, .page-intro p { color: #465866; }
+.technical { display: grid; place-items: center; color: #654623; background: #efe3d0; background-image: linear-gradient(#e0cdb0 1px, transparent 1px), linear-gradient(90deg, #e0cdb0 1px, transparent 1px); background-size: 18px 18px; border-radius: .45rem; }
+.diagram { width: min(100%, 290px); height: auto; }
+.calculator-grid { display: grid; align-items: start; gap: 1rem; }
+.form-panel, .result-panel { padding: clamp(1rem, 3vw, 1.7rem); display: grid; gap: 1rem; min-width: 0; }
+fieldset { min-width: 0; border: 1px solid #dcd5c7; border-radius: .5rem; padding: .75rem; }
+legend { font-weight: 750; padding-inline: .35rem; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.field-grid + .field-grid, fieldset > .field { margin-top: .6rem; }
+.field { display: flex; flex-direction: column; justify-content: space-between; gap: .3rem; font-weight: 650; min-width: 0; }
+input, select { background: #fff; border: 1px solid #78878d; border-radius: .35rem; width: 100%; padding: .55rem; min-height: 44px; font-weight: 450; }
+.primary, .secondary, .quiet { cursor: pointer; min-height: 44px; font-weight: 730; border-radius: .35rem; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .6rem 1rem; }
+.primary { color: #172c3c; background: #d8b27d; }
+.primary:hover { background: #e9c799; }
+.secondary { border: 1px solid #78878d; }
+.secondary:hover { background: #f4f1eb; }
+.quiet { color: #85382c; text-decoration: underline; margin-top: .4rem; }
+.error { color: #8c2525; font-weight: 650; }
+.error:empty { margin: -.5rem 0; }
+.formula { font-weight: 700; }
+dl > div { padding: .65rem 0; border-bottom: 1px solid #e6e1d8; }
+dt { color: #465866; }
+dd { font-weight: 700; overflow-wrap: anywhere; }
+.result-panel dl > div:first-child dd { font-size: 1.65rem; }
+.reading { max-width: 72ch; }
+.tool-page .reading { margin-top: 2.5rem; }
+.reading h2 { margin-top: 1.5rem; }
+.reading p, .reading ul, .reading dl { margin-top: .65rem; }
+.reading li { list-style: disc; margin-left: 1.25rem; }
+.notice { padding: 1rem; background: #efe3d0; border-radius: .45rem; }
+footer { border-top: 1px solid #dcd5c7; background: white; }
+@media (min-width: 750px) {
+  .hero-grid { grid-template-columns: 1.05fr .95fr; }
+  .calculator-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+
+.measurement-fields { display: grid; gap: 1rem; border: 0; padding: 0; }

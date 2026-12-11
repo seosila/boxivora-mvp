@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import Calculator from '../components/Calculator';
+import { calculators } from '../lib/content';
+export function getStaticPaths() {
+  return calculators.map(tool => ({ params: { calculator: tool.slug }, props: { tool } }));
+}
+const { tool } = Astro.props;
+---
+<Site title={tool.title} description={tool.description} application>
+  <div class="wrap tool-page">
+    <div class="page-intro"><h1>{tool.title}</h1><p>{tool.description}</p></div>
+    <Calculator mode={tool.mode} client:load />
+    <article class="reading">
+      <h2>Worked example</h2><p>{tool.example}</p>
+      <h2>How to measure</h2><p>{tool.guidance}</p>
+      <p>See <a href="/methodology/">formulas, conversions, and rounding</a>.</p>
+      <h2>Related calculators</h2>
+      <ul>{calculators.filter(another => another.mode !== tool.mode).map(another => <li><a href={'/' + another.slug + '/'}>{another.title}</a></li>)}</ul>
+    </article>
+  </div>
+</Site>
