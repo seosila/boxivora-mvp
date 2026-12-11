@@ -1,0 +1,27 @@
+---
+import GermanCalculator from '../../components/GermanCalculator';
+import Site from '../../layouts/Site.astro';
+import { germanRoutes, germanTools } from '../../lib/german';
+
+export function getStaticPaths() {
+  return Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const related = germanRoutes.filter(item => item.kind !== tool.kind);
+---
+<Site german application title={tool.title} description={tool.description}>
+  <div class="wrap tool-page">
+    <nav class="tool-breadcrumb" aria-label="Brotkrumennavigation">
+      <a href="/de/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span>
+    </nav>
+    <div class="page-intro"><h1>{tool.title}</h1><p>{tool.description}</p></div>
+    <GermanCalculator kind={tool.kind} client:load />
+    <article class="reading">
+      {tool.sections.map(([title, copy]) => <section><h2>{title}</h2><p>{copy}</p></section>)}
+      {tool.kind === 'volume' && <p>Für einen Zylinder kannst du im <a href="/de/zylindervolumen-berechnen/">Zylinderrechner direkt den Durchmesser eingeben</a>. Für ein Schwimmbecken mit Angabe der tatsächlichen Wassertiefe eignet sich der <a href="/de/pool-rechner/">Pool-Rechner</a>.</p>}
+      {tool.kind === 'pool' && <p>Für andere zylindrische Behälter kannst du das <a href="/de/zylindervolumen-berechnen/">Zylindervolumen aus Durchmesser und Höhe berechnen</a>.</p>}
+      <h2>Weitere Rechner</h2>
+      <ul>{related.map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
+    </article>
+  </div>
+</Site>

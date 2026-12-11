@@ -1,44 +1,56 @@
 ---
 import '../styles/global.css';
 import CategoryNav from '../components/CategoryNav.astro';
-const { title, metaTitle = title, description, noindex = false, application = false, notFound = false } = Astro.props;
+import { languagePair } from '../lib/german';
+const { title, metaTitle = title, description, noindex = false, application = false, notFound = false, german = false } = Astro.props;
+const pair = languagePair(Astro.url.pathname);
+const language = german ? 'de' : 'en-US';
+const homePath = german ? '/de/' : '/';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const home = new URL('/', Astro.site).href;
+const home = new URL(homePath, Astro.site).href;
 const pageTitle = metaTitle + ' | Boxivora';
-const indexable = import.meta.env.BOXIVORA_INDEXABLE === 'true' && !noindex;
+const germanIndexable = import.meta.env.BOXIVORA_DE_INDEXABLE === 'true';
+const indexable = import.meta.env.BOXIVORA_INDEXABLE === 'true' && !noindex && (!german || germanIndexable);
+const showLanguageSwitch = german || germanIndexable || import.meta.env.DEV;
+const alternate = pair && (german ? pair.english : pair.path);
 const schema = application ? {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebApplication', name: title, description, url: canonical,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      inLanguage: language,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: german ? 'EUR' : 'USD' },
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 1, name: german ? 'Startseite' : 'Home', item: home },
         { '@type': 'ListItem', position: 2, name: title, item: canonical },
       ],
     },
   ],
-} : Astro.url.pathname === '/' && !notFound ? {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Boxivora', url: home,
+} : Astro.url.pathname === homePath && !notFound ? {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Boxivora', url: home, inLanguage: language,
 } : null;
 ---
 <!doctype html>
-<html lang="en-US">
+<html lang={language}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   {!notFound && <link rel="canonical" href={canonical} />}
+  {indexable && germanIndexable && pair && <>
+    <link rel="alternate" hreflang="en-US" href={new URL(pair.english, Astro.site).href} />
+    <link rel="alternate" hreflang="de" href={new URL(pair.path, Astro.site).href} />
+  </>}
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   {!indexable && <meta name="robots" content="noindex, nofollow" />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Boxivora" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={german ? 'de_DE' : 'en_US'} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   {!notFound && <meta property="og:url" content={canonical} />}
@@ -48,15 +60,16 @@ const schema = application ? {
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{german ? 'Zum Inhalt springen' : 'Skip to content'}</a>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/mark.svg" width="32" height="32" alt="" />Boxivora</a>
-    <CategoryNav />
+    <a class="brand" href={homePath}><img src="/mark.svg" width="32" height="32" alt="" />Boxivora</a>
+    <CategoryNav german={german} />
+    {showLanguageSwitch && alternate && <a class="language-switch" href={alternate} lang={german ? 'en-US' : 'de'}>{german ? 'English' : 'Deutsch'}</a>}
   </div></header>
   <main id="main" tabindex="-1"><slot /></main>
   <footer><div class="wrap footer-inner">
-    <a class="brand" href="/"><img src="/mark.svg" width="26" height="26" alt="" />Boxivora</a>
-    <nav aria-label="Site information"><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>
+    <a class="brand" href={homePath}><img src="/mark.svg" width="26" height="26" alt="" />Boxivora</a>
+    {german ? <nav aria-label="Weitere Informationen"><a href="/de/#rechner">Alle Rechner</a><a href="/privacy/">Datenschutz (Englisch)</a><a href="/contact/">Kontakt (Englisch)</a></nav> : <nav aria-label="Site information"><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>}
   </div></footer>
 </body>
 </html>

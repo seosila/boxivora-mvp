@@ -1,0 +1,23 @@
+---
+import Site from '../../layouts/Site.astro';
+import { germanRoutes } from '../../lib/german';
+---
+<Site german title="Rechner für Fläche und Volumen" description="Kostenlose Rechner für Quadratmeter, Körpervolumen, Zylinder und Poolwasser. Mit Skizzen, Formeln und Beispielen.">
+  <div class="wrap tool-page">
+    <div class="page-intro">
+      <h1>Rechner für Fläche und Volumen</h1>
+      <p>Berechne Bodenflächen, das Volumen geometrischer Körper und die Wassermenge für deinen Pool. Zu jedem Rechner findest du eine Skizze und ein Rechenbeispiel.</p>
+    </div>
+    <section id="rechner" aria-labelledby="rechner-title">
+      <h2 id="rechner-title">Rechner auswählen</h2>
+      <div class="german-tool-grid">
+        {germanRoutes.map(tool => (
+          <article class="surface tool-card">
+            <h3><a href={tool.path}>{tool.title}</a></h3>
+            <p>{tool.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Site>
