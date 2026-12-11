@@ -73,3 +73,9 @@ footer { border-top: 1px solid #dcd5c7; background: white; }
 }
 
 .measurement-fields { display: grid; gap: 1rem; border: 0; padding: 0; }
+
+.contact-form { margin-top: 1.25rem; }
+.contact-form textarea { width: 100%; padding: .55rem; background: white; border: 1px solid #78878d; border-radius: .35rem; resize: vertical; font-weight: 450; }
+.contact-form p { margin: 0; }
+.contact-form .primary:disabled { opacity: .65; cursor: default; }
+.contact-form .contact-status:empty { display: none; }
