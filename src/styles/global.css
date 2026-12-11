@@ -125,3 +125,6 @@ footer { border-top: 1px solid #dcd5c7; background: white; }
 .contact-form p { margin: 0; }
 .contact-form .primary:disabled { opacity: .65; cursor: default; }
 .contact-form .contact-status:empty { display: none; }
+
+/* Allow long localized headings to wrap on narrow screens. */
+.info-page h1 { overflow-wrap: anywhere; hyphens: auto; }

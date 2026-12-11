@@ -75,7 +75,8 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   const xml = await request.get('/sitemap.xml');
   expect(xml.ok()).toBe(true);
   const sitemap = await xml.text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(19);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(20);
+  expect(sitemap).toContain('/about/');
   expect(sitemap).toContain('/cubic-feet-calculator/');
   expect(sitemap).toContain('/pool-volume-calculator/');
   expect(sitemap).toContain('/tank-volume-calculator/');
@@ -87,5 +88,11 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   for (const slug of ['cbm', 'dimensional-weight', 'box-volume', 'pallet', 'box-size', 'box-packing']) {
     expect(sitemap).toContain('/' + slug + '-calculator/');
   }
-  expect(sitemap).not.toMatch(/privacy|contact/);
+  expect(sitemap).not.toMatch(/privacy|contact|terms/);
+  const german = await request.get('/sitemap-de.xml');
+  expect(german.ok()).toBe(true);
+  const germanSitemap = await german.text();
+  expect(germanSitemap.match(/<loc>/g)).toHaveLength(20);
+  expect(germanSitemap).toContain('/de/ueber-uns/');
+  expect(germanSitemap).not.toMatch(/datenschutz|kontakt|nutzungsbedingungen/);
 });

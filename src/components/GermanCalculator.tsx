@@ -143,9 +143,12 @@ export default function GermanCalculator({ kind }: { kind: Kind }) {
           <option value="diameter">Durchmesser</option><option value="radius">Radius</option>
         </select>
       </label>}
-      {(kind === 'volume' || kind === 'cylinder') && fields.map((field, index) => <div className="field-grid" key={kind === 'volume' ? shape + index : index}>
-        <Field name={'size' + index} label={kind === 'cylinder' ? field : field + ' (' + unit + ')'} />
-        {kind === 'cylinder' && <label className="field">Einheit für {field}<Units name={'unit' + index} initial="cm" /></label>}
+      {kind === 'volume' && <div className="field-grid">
+        {fields.map((field, index) => <Field key={shape + index} name={'size' + index} label={field + ' (' + unit + ')'} />)}
+      </div>}
+      {kind === 'cylinder' && fields.map((field, index) => <div className="field-grid" key={index}>
+        <Field name={'size' + index} label={field} />
+        <label className="field">Einheit für {field}<Units name={'unit' + index} initial="cm" /></label>
       </div>)}
       {kind === 'pool' && <>
         <label className="field">Beckenform<select value={pool} onChange={event => setPool(event.target.value as PoolShape)}>
@@ -177,7 +180,7 @@ export default function GermanCalculator({ kind }: { kind: Kind }) {
       <p className="formula">{kind === 'area' ? 'Teilfläche = Länge × Breite' : kind === 'pool' ? 'Wasserfläche = ' + poolFormulas[pool] :
         kind === 'cylinder' && diameter ? 'Volumen = π × (Durchmesser ÷ 2)² × Höhe' : 'Volumen = ' + shapes[kind === 'cylinder' ? 'cylinder' : shape].formula}</p>
       <h2>Ergebnis</h2>
-      <div aria-live="polite">
+      <div role="status" aria-atomic="true">
         {result.length ? <dl>{result.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl> : <p className="muted">Gib deine Maße ein und starte die Berechnung.</p>}
       </div>
     </aside>
