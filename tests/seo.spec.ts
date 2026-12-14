@@ -13,7 +13,12 @@ test('unknown paths return a real 404 with recovery links and no canonical', asy
 test('homepage and all calculator pages expose matching structured data', async ({ page, request }) => {
   await page.goto('/');
   const website = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
-  expect(website).toMatchObject({ '@type': 'WebSite', name: 'Boxivora', url: 'https://boxivora.com/' });
+  expect(website['@graph'][0]).toMatchObject({ '@type': 'WebSite', name: 'Boxivora', url: 'https://boxivora.com/' });
+  expect(website['@graph'][1]).toMatchObject({ '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList', numberOfItems: calculators.length } });
+  await expect(page.locator('img[src="/measurement.svg"]')).toHaveAttribute('alt', /length, width and height/);
+  if (await page.locator('link[hreflang="de"]').count()) {
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', 'https://boxivora.com/');
+  }
   for (const tool of calculators) {
     const path = '/' + tool.slug + '/';
     const response = await request.get(path);

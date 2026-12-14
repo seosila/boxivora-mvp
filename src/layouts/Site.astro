@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import CategoryNav from '../components/CategoryNav.astro';
-import { languagePair } from '../lib/german';
+import { germanCategories, languagePair } from '../lib/german';
+import { calculatorCategories } from '../lib/categories';
 const { title, metaTitle = title, description, noindex = false, application = false, notFound = false, german = false } = Astro.props;
 const pair = languagePair(Astro.url.pathname);
 const language = german ? 'de' : 'en-US';
@@ -15,13 +16,20 @@ const germanIndexable = import.meta.env.BOXIVORA_DE_INDEXABLE === 'true';
 const indexable = import.meta.env.BOXIVORA_INDEXABLE === 'true' && !noindex && (!german || germanIndexable);
 const showLanguageSwitch = german || germanIndexable || import.meta.env.DEV;
 const alternate = pair && (german ? pair.english : pair.path);
+const siteUrl = new URL('/', Astro.site).href;
+const website = { '@type': 'WebSite', '@id': siteUrl + '#website', name: 'Boxivora', url: siteUrl, inLanguage: ['en-US', 'de'] };
+const isHome = Astro.url.pathname === homePath;
+const catalog = german
+  ? germanCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL(tool.path, Astro.site).href })))
+  : calculatorCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL('/' + tool.slug + '/', Astro.site).href })));
 const schema = application ? {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebApplication', name: title, description, url: canonical,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
-      inLanguage: language,
+      inLanguage: language, isAccessibleForFree: true,
+      browserRequirements: 'Requires JavaScript',
       offers: { '@type': 'Offer', price: 0, priceCurrency: german ? 'EUR' : 'USD' },
     },
     {
@@ -32,8 +40,22 @@ const schema = application ? {
       ],
     },
   ],
-} : Astro.url.pathname === homePath && !notFound ? {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Boxivora', url: home, inLanguage: language,
+} : isHome && !notFound ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    website,
+    {
+      '@type': 'CollectionPage', '@id': canonical + '#page', name: title,
+      description, url: canonical, inLanguage: language, isPartOf: { '@id': website['@id'] },
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: catalog.length,
+        itemListElement: catalog.map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
+      },
+    },
+  ],
+} : indexable && !notFound ? {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description,
+  url: canonical, inLanguage: language, isPartOf: website,
 } : null;
 ---
 <!doctype html>
@@ -47,12 +69,14 @@ const schema = application ? {
   {indexable && germanIndexable && pair && <>
     <link rel="alternate" hreflang="en-US" href={new URL(pair.english, Astro.site).href} />
     <link rel="alternate" hreflang="de" href={new URL(pair.path, Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(pair.english, Astro.site).href} />
   </>}
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
-  {!indexable && <meta name="robots" content="noindex, nofollow" />}
+  {!indexable && <meta name="robots" content={noindex && !notFound && import.meta.env.BOXIVORA_INDEXABLE === 'true' && (!german || germanIndexable) ? 'noindex, follow' : 'noindex, nofollow'} />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Boxivora" />
   <meta property="og:locale" content={german ? 'de_DE' : 'en_US'} />
+  {indexable && germanIndexable && pair && <meta property="og:locale:alternate" content={german ? 'en_US' : 'de_DE'} />}
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   {!notFound && <meta property="og:url" content={canonical} />}

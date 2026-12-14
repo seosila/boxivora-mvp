@@ -8,12 +8,20 @@ export function getStaticPaths() {
   return Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool } }));
 }
 const { tool } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools] };
+const metaTitles: Record<string, string> = {
+  volume: 'Volumen berechnen – kostenloser Online-Rechner',
+  cylinder: 'Zylindervolumen berechnen – Liter & Kubikmeter',
+  tank: 'Tankinhalt berechnen – Volumen & Füllmenge',
+  'box-size': 'Kartongröße berechnen – passende Kartonmaße',
+  packing: 'Karton-Packrechner – wie viele Produkte passen?',
+  cubic: 'Kubikfuß berechnen – Volumen in ft³',
+};
 const relatedPaths = 'related' in tool ? tool.related.map(slug => '/de/' + slug + '/') : [
   '/de/quadratmeter-berechnen/', '/de/volumen-berechnen/', '/de/zylindervolumen-berechnen/', '/de/pool-rechner/',
 ];
 const related = germanRoutes.filter(item => item.kind !== tool.kind && relatedPaths.includes(item.path));
 ---
-<Site german application title={tool.title} description={tool.description}>
+<Site german application title={tool.title} metaTitle={metaTitles[tool.kind] ?? tool.title} description={tool.description}>
   <div class="wrap tool-page">
     <nav class="tool-breadcrumb" aria-label="Brotkrumennavigation">
       <a href="/de/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span>
