@@ -19,6 +19,13 @@ const alternate = pair && (german ? pair.english : pair.path);
 const siteUrl = new URL('/', Astro.site).href;
 const website = { '@type': 'WebSite', '@id': siteUrl + '#website', name: 'Boxivora', url: siteUrl, inLanguage: ['en-US', 'de'] };
 const isHome = Astro.url.pathname === homePath;
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: german ? 'Startseite' : 'Home', item: home },
+    { '@type': 'ListItem', position: 2, name: title, item: canonical },
+  ],
+};
 const catalog = german
   ? germanCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL(tool.path, Astro.site).href })))
   : calculatorCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL('/' + tool.slug + '/', Astro.site).href })));
@@ -32,13 +39,7 @@ const schema = application ? {
       browserRequirements: 'Requires JavaScript',
       offers: { '@type': 'Offer', price: 0, priceCurrency: german ? 'EUR' : 'USD' },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: german ? 'Startseite' : 'Home', item: home },
-        { '@type': 'ListItem', position: 2, name: title, item: canonical },
-      ],
-    },
+    breadcrumb,
   ],
 } : isHome && !notFound ? {
   '@context': 'https://schema.org',
@@ -54,8 +55,11 @@ const schema = application ? {
     },
   ],
 } : indexable && !notFound ? {
-  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description,
-  url: canonical, inLanguage: language, isPartOf: website,
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: language, isPartOf: website },
+    breadcrumb,
+  ],
 } : null;
 ---
 <!doctype html>
@@ -99,10 +103,20 @@ const schema = application ? {
     <CategoryNav german={german} />
     {showLanguageSwitch && alternate && <a class="language-switch" href={alternate} lang={german ? 'en-US' : 'de'}>{german ? 'English' : 'Deutsch'}</a>}
   </div></header>
-  <main id="main" tabindex="-1"><slot /></main>
+  <main id="main" tabindex="-1">
+    {!application && !isHome && !notFound && <nav class="wrap info-breadcrumb tool-breadcrumb" aria-label={german ? 'Brotkrumennavigation' : 'Breadcrumb'}>
+      <a href={homePath}>{german ? 'Startseite' : 'Home'}</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+    </nav>}
+    <slot />
+  </main>
   <footer><div class="wrap footer-inner">
     <a class="brand" href={homePath}><img src="/mark.svg" width="26" height="26" alt="" />Boxivora</a>
     {german ? <nav aria-label="Weitere Informationen"><a href="/de/ueber-uns/">Über uns</a><a href="/de/berechnungsmethoden/">Berechnungsmethoden</a><a href="/de/nutzungsbedingungen/">Nutzungsbedingungen</a><a href="/de/datenschutz/">Datenschutz</a><a href="/de/kontakt/">Kontakt</a></nav> : <nav aria-label="Site information"><a href="/about/">About</a><a href="/methodology/">Methodology</a><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>}
   </div></footer>
 </body>
 </html>
+
+<style>
+  .info-breadcrumb { max-width: 72ch; padding-top: clamp(2rem, 5vw, 4rem); }
+  .info-breadcrumb + :global(.info-page) { padding-top: 0; }
+</style>
