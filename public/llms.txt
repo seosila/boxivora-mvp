@@ -1,0 +1,51 @@
+# Boxivora
+
+> Free online calculators for volume, area, dimensions, construction, water capacity, shipping and packaging, available in English and German.
+
+The calculators provide estimates based on user inputs, formulas and unit conversions. Consult the methodology and verify results for professional or safety-critical use.
+
+## English
+
+- [Volume, area & size calculators](https://boxivora.com/): Free online calculators for volume, area, dimensions, pools, concrete and shipping. Get visual results in US customary or metric units, without signing up.
+- [About Boxivora](https://boxivora.com/about/): Learn about Boxivora and its free visual calculators.
+- [Calculator methodology](https://boxivora.com/methodology/): Learn how Boxivora converts dimensions, calculates area and volume, and rounds material pack estimates.
+- [Square Footage Calculator](https://boxivora.com/square-footage-calculator/): Calculate square footage for multiple rooms using feet and inches. Add a material allowance and estimate whole packs and cost.
+- [Volume Calculator](https://boxivora.com/volume-calculator/): Find the volume of six common shapes and convert the result between US customary and metric cubic units.
+- [Cubic Feet Calculator](https://boxivora.com/cubic-feet-calculator/): Calculate cubic feet for multiple boxes or objects, mix inches, feet, yards, centimeters, and meters, and multiply by quantity.
+- [Pool Volume Calculator](https://boxivora.com/pool-volume-calculator/): Calculate how many US gallons of water your rectangular, round, or oval pool holds. Use water depth or shallow and deep ends, with results in gallons and liters.
+- [Tank Volume Calculator](https://boxivora.com/tank-volume-calculator/): Find tank capacity and liquid volume in US gallons, liters, and cubic feet for horizontal cylinders, vertical cylinders, and rectangular tanks.
+- [Aquarium Volume Calculator](https://boxivora.com/aquarium-volume-calculator/): Calculate fish tank capacity in US gallons and liters. Estimate aquarium water volume after accounting for the waterline, substrate, and submerged decor.
+- [Concrete Volume Calculator](https://boxivora.com/concrete-volume-calculator/): Calculate how much concrete you need in cubic yards for slabs, footings, and round columns. Add an allowance and estimate whole bags using the mix yield.
+- [Cylinder Volume Calculator](https://boxivora.com/cylinder-volume-calculator/): Calculate the volume of a cylinder from its radius or diameter and height. Enter dimensions in different units and choose your cubic result unit.
+- [Sphere Volume Calculator](https://boxivora.com/sphere-volume-calculator/): Find the volume of a sphere from its radius or diameter. See the sphere volume formula with a worked example and convert the result to your preferred cubic unit.
+- [Cone Volume Calculator](https://boxivora.com/cone-volume-calculator/): Calculate cone volume from the base radius or diameter and perpendicular height. Try mixed measurement units and see why a cone holds one-third of a matching cylinder.
+- [Rectangular Prism Volume Calculator](https://boxivora.com/rectangular-prism-volume-calculator/): Calculate the volume of a rectangular prism or box from length, width, and height. Mix measurement units and get a result in cubic feet, inches, yards, or metric units.
+- [CBM Calculator](https://boxivora.com/cbm-calculator/): Calculate cubic meters (CBM) for shipping cartons. Enter outside box dimensions and a carton count to see the volume per carton and the total shipment volume.
+- [Dimensional Weight Calculator](https://boxivora.com/dimensional-weight-calculator/): Estimate dimensional weight and billable weight for one package using a carrier divisor. Use inches and pounds or centimeters and kilograms.
+- [Box Volume Calculator](https://boxivora.com/box-volume-calculator/): Calculate the volume of a box in cubic inches, feet, yards, meters, and liters from its length, width, and height.
+- [Pallet Calculator](https://boxivora.com/pallet-calculator/): Estimate how many boxes fit on a pallet. Calculate cases per layer, layers, and boxes per pallet, with optional weight and order limits.
+- [Box Size Calculator](https://boxivora.com/box-size-calculator/): Find the minimum inside box size for a product and protective padding. Estimate outside box dimensions from the wall thickness.
+- [Box Packing Calculator](https://boxivora.com/box-packing-calculator/): Estimate how many identical products fit in a box. Compare orientations in a uniform grid and apply an optional product weight limit.
+
+## Deutsch
+
+- [Rechner für Fläche, Volumen und Maße](https://boxivora.com/de/): Berechne Flächen, Volumen, Maße, Poolinhalt, Betonbedarf und Versandvolumen online. Kostenlose visuelle Rechner mit Beispielen, ohne Anmeldung.
+- [Über Boxivora](https://boxivora.com/de/ueber-uns/): Erfahre mehr über Boxivora und unsere kostenlosen visuellen Rechner.
+- [Berechnungs methoden](https://boxivora.com/de/berechnungsmethoden/): So berechnet Boxivora Flächen, Volumen, Materialbedarf und Versandmaße. Mit Formeln, Einheiten und Rundungsregeln.
+- [Quadratmeter berechnen](https://boxivora.com/de/quadratmeter-berechnen/): Berechne die Bodenfläche mehrerer Räume in m². Plane Verschnitt ein und ermittle, wie viele Pakete Bodenbelag du brauchst.
+- [Volumen berechnen](https://boxivora.com/de/volumen-berechnen/): Berechne das Volumen von Quader, Würfel, Zylinder, Kugel, Kegel und Pyramide in Litern, Kubikmetern oder Kubikzentimetern.
+- [Zylindervolumen berechnen](https://boxivora.com/de/zylindervolumen-berechnen/): Berechne das Volumen eines Zylinders aus Radius oder Durchmesser und Höhe. Das Ergebnis erscheint in Litern und Kubikeinheiten.
+- [Pool-Rechner: Wassermenge berechnen](https://boxivora.com/de/pool-rechner/): Berechne die Wassermenge für einen rechteckigen, runden oder ovalen Pool in Litern und Kubikmetern. Nutze die tatsächliche Wassertiefe.
+- [Kubikfuß berechnen](https://boxivora.com/de/kubikfuss-berechnen/): Berechne das Gesamtvolumen mehrerer Kisten in Kubikfuß (ft³), Kubikmetern und Litern. Gib Maße und Stückzahl je Kistengröße ein.
+- [Tankinhalt berechnen](https://boxivora.com/de/tankinhalt-berechnen/): Berechne Tankvolumen und Füllmenge in Litern für liegende und stehende Zylinder sowie rechteckige Tanks.
+- [Aquarium: Liter berechnen](https://boxivora.com/de/aquarium-liter-berechnen/): Berechne Fassungsvermögen und Wasservolumen deines Aquariums. Berücksichtige Wasserstand, Bodengrund und Dekoration.
+- [Betonrechner: Betonmenge berechnen](https://boxivora.com/de/betonrechner/): Berechne den Betonbedarf für Bodenplatte, Fundament oder Pfostenloch in m³ und Litern. Plane Zugabe und Sackzahl ein.
+- [Kugelvolumen berechnen](https://boxivora.com/de/kugelvolumen-berechnen/): Berechne das Volumen einer Kugel aus Radius oder Durchmesser in Litern, Kubikzentimetern oder Kubikmetern.
+- [Kegelvolumen berechnen](https://boxivora.com/de/kegelvolumen-berechnen/): Berechne das Volumen eines geraden Kegels aus Radius oder Durchmesser der Grundfläche und senkrechter Höhe.
+- [Quadervolumen berechnen](https://boxivora.com/de/quadervolumen-berechnen/): Berechne das Volumen eines Quaders aus Länge, Breite und Höhe. Das Ergebnis erscheint in Litern, m³ und cm³.
+- [CBM-Rechner für Versand und Fracht](https://boxivora.com/de/cbm-rechner/): Berechne das Versandvolumen aus den Außenmaßen und der Anzahl der Kartons. Sieh das Gesamtvolumen in Kubikmetern (CBM).
+- [Volumengewicht berechnen](https://boxivora.com/de/volumengewicht-berechnen/): Berechne das Volumengewicht eines Pakets in kg. Vergleiche es mit dem tatsächlichen Gewicht für eine Schätzung des Abrechnungsgewichts.
+- [Kartonvolumen berechnen](https://boxivora.com/de/kartonvolumen-berechnen/): Berechne das Volumen eines Kartons in Litern, Kubikzentimetern und Kubikmetern. Nutze Innenmaße für den Inhalt und Außenmaße für den Platzbedarf.
+- [Palettenrechner: Kartons pro Palette](https://boxivora.com/de/palettenrechner/): Berechne Kartons pro Lage, mögliche Lagen und Stückzahl auf einer Palette. Berücksichtige Ladehöhe und optional die Nutzlast.
+- [Kartongröße berechnen](https://boxivora.com/de/kartongroesse-berechnen/): Finde die Mindest-Innenmaße eines Versandkartons für dein Produkt einschließlich Polsterung und schätze die Außenmaße.
+- [Packrechner: Stückzahl pro Karton](https://boxivora.com/de/karton-packrechner/): Berechne, wie viele gleich große Produkte in einen Karton passen. Vergleiche Ausrichtungen und berücksichtige eine optionale Gewichtsgrenze.
