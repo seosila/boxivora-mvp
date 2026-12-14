@@ -1,20 +1,51 @@
-# Boxivora MVP
+<p align="center">
+  <a href="https://boxivora.com/"><img src="public/mark.svg" width="92" alt="Boxivora logo"></a>
+</p>
 
-A static Astro site with TypeScript, React calculator islands, Tailwind CSS, and hand-authored SVG diagrams. The pages use US English. Measurements are calculated locally in the browser.
+<h1 align="center">Boxivora</h1>
+<p align="center"><strong>Measure, calculate, visualise.</strong></p>
+<p align="center">
+  <a href="https://boxivora.com/">Visit website (EN)</a> ·
+  <a href="https://boxivora.com/de/">Deutsch</a> ·
+  <a href="https://boxivora.com/methodology/">Methodology</a>
+</p>
 
-## Local review
+[![Boxivora preview](public/og-en.png)](https://boxivora.com/)
 
-Requirements are Node.js 24 and pnpm 11.25.0.
+## About
+
+Boxivora is a free, bilingual collection of visual calculators for area, volume, dimensions, materials and shipping. It helps homeowners, DIY enthusiasts, students, e-commerce sellers and logistics professionals estimate quantities and compare units without creating an account.
+
+All calculator inputs and results are processed locally in the browser. Results are estimates; check real measurements and applicable professional requirements before relying on them.
+
+## Calculator catalogue
+
+| Category | Tools |
+| --- | --- |
+| Area and materials | [Square footage](https://boxivora.com/square-footage-calculator/), [Concrete volume](https://boxivora.com/concrete-volume-calculator/) |
+| Volume and geometry | [Volume](https://boxivora.com/volume-calculator/), [Cubic feet](https://boxivora.com/cubic-feet-calculator/), [Cylinder](https://boxivora.com/cylinder-volume-calculator/), [Sphere](https://boxivora.com/sphere-volume-calculator/), [Cone](https://boxivora.com/cone-volume-calculator/), [Rectangular prism](https://boxivora.com/rectangular-prism-volume-calculator/) |
+| Water capacity | [Pool](https://boxivora.com/pool-volume-calculator/), [Tank](https://boxivora.com/tank-volume-calculator/), [Aquarium](https://boxivora.com/aquarium-volume-calculator/) |
+| Packaging and logistics | [CBM](https://boxivora.com/cbm-calculator/), [Dimensional weight](https://boxivora.com/dimensional-weight-calculator/), [Box volume](https://boxivora.com/box-volume-calculator/), [Pallet](https://boxivora.com/pallet-calculator/), [Box size](https://boxivora.com/box-size-calculator/), [Box packing](https://boxivora.com/box-packing-calculator/) |
+
+All 17 calculators are available in English and German, with localized units, practical explanations and diagrams.
+
+## Technology
+
+- Astro 6 static site generation, TypeScript, React calculator islands, Tailwind CSS 4.
+- Responsive layouts and hand-authored SVG diagrams.
+- Cloudflare Pages direct-upload hosting; custom domain and canonical HTTPS URLs.
+- Localized metadata, structured data, breadcrumbs, reciprocal hreflang, separate XML sitemaps and [llms.txt](https://boxivora.com/llms.txt).
+
+## Local development
+
+Requirements: Node.js 24 and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build
-pnpm preview --host 127.0.0.1 --port 4321
+pnpm dev
 ```
 
-Open [the local preview](http://127.0.0.1:4321/). Use `pnpm dev` for editing. The `dist/` directory is the static build output. Calculators need no backend. Contact delivery is disabled until a Formspree form ID is configured.
-
-## Verification
+Open http://localhost:4321/ for development.
 
 ```sh
 pnpm check
@@ -24,24 +55,32 @@ pnpm exec playwright install chromium
 pnpm test:browser
 ```
 
-Run browser tests on the default preview build. Tests cover calculations, responsive layout, automated accessibility, and preview metadata. Review with your preferred browser and assistive technology before launch.
+Preview the static build with `pnpm preview --host 127.0.0.1 --port 4321`. Build output is in `dist/`.
 
-## Launch review
+## Project structure
 
-1. Approve the page wording, branding, and calculator behavior. The floor allowance defaults to 10% and can be edited per project.
-2. Connect a dedicated Boxivora form in Formspree and approve the privacy notice.
-3. Approve a production hosting target, source repository destination, and domain change before connecting the domain. The source repository is private. Cloudflare Pages uses direct upload for the boxivora-preview project.
-4. After approval, set `BOXIVORA_INDEXABLE=true` in the production build environment. The default build has `noindex, nofollow`. Contact and privacy carry `noindex` even with the production flag. Cloudflare Pages applies the host-specific rules in `public/_headers` to keep pages.dev and www out of search. The canonical host is https://boxivora.com.
-5. Verify the approved deployment, HTTPS and redirects, then submit `https://boxivora.com/sitemap.xml` in Search Console if desired.
+| Path | Purpose |
+| --- | --- |
+| `src/pages/` | English and German routes and sitemap generation |
+| `src/components/` | Interactive calculators, diagrams and reusable UI |
+| `src/lib/` | Formulas, unit conversions and localized content |
+| `src/layouts/` | Shared page layout and metadata |
+| `public/` | Brand assets, hosting headers and AI discovery file |
+| `tests/` | Calculation and browser regression tests |
+| `cloudflare/` | Canonical www redirect configuration |
 
-No hosting, tracking, paid services, or DNS changes are required for local review.
+## Deployment and configuration
 
-## Enable contact delivery
+Preview builds are non-indexable by default. On an approved production build, set `BOXIVORA_INDEXABLE=true` and `BOXIVORA_DE_INDEXABLE=true`. Contact and legal pages retain their configured robots directives. Upload only `dist/` to Cloudflare Pages; preserve the existing canonical redirect and host-specific headers.
 
-The dedicated Boxivora Contact form uses Formspree ID `mgayayny`. Set `BOXIVORA_FORMSPREE_ID=mgayayny` in the hosting build environment or in an ignored local `.env.local` file. Omit the variable to disable delivery on a preview. Manage the notification recipient in Formspree and verify an approved preview submission reaches the inbox before launch.
+The optional contact form uses a dedicated Formspree form ID via `BOXIVORA_FORMSPREE_ID`. Leave it unset to disable delivery on local previews. Manage notification recipients privately. For isolated browser delivery tests, use `boxivoratest` as the dummy form ID for both build and test commands; remove it afterward.
 
-Browser delivery tests intercept requests locally. To exercise them, set `BOXIVORA_FORMSPREE_ID=boxivoratest` for both the build and browser test command. Afterwards, remove the dummy variable before rebuilding a shareable preview.
+The separate `cloudflare/www-redirect.json` rule preserves the path and query when redirecting www to the apex domain.
 
-## Cloudflare canonical redirect
+## Discover more
 
-The Pages output includes the root 404.html. The `cloudflare/www-redirect.json` file describes a Cloudflare zone Single Redirect and is applied separately from a Pages upload, as an additional rule in the existing redirect ruleset. It matches only www.boxivora.com and issues a permanent redirect to https://boxivora.com with the same path and query string. Activate it with the approved release. Verify the header and destination for a www URL with a query and check that the corresponding apex URL still serves the page.
+- [English sitemap](https://boxivora.com/sitemap.xml)
+- [German sitemap](https://boxivora.com/sitemap-de.xml)
+- [Contact & feedback](https://boxivora.com/contact/)
+
+The public website is the production service. This repository documents its implementation; public visibility is not an open-source license.
