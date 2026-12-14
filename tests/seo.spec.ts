@@ -61,3 +61,27 @@ test('privacy notice reflects the current site and providers', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Cloudflare privacy policy' })).toBeVisible();
   await expect(page.getByText('Draft privacy notice', { exact: false })).toHaveCount(0);
 });
+
+test('information pages have localized breadcrumbs matching the structured data', async ({ page }) => {
+  for (const [path, home, label] of [
+    ['/about/', '/', 'Home'],
+    ['/methodology/', '/', 'Home'],
+    ['/de/ueber-uns/', '/de/', 'Startseite'],
+    ['/de/berechnungsmethoden/', '/de/', 'Startseite'],
+  ]) {
+    await page.goto(path);
+    const nav = page.locator('main nav.tool-breadcrumb');
+    await expect(nav.getByRole('link', { name: label })).toHaveAttribute('href', home);
+    const current = await nav.locator('[aria-current="page"]').textContent();
+    if (!(await page.locator('meta[name=robots]').count())) {
+      const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
+      expect(schema['@graph'][1]).toMatchObject({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { position: 1, name: label, item: 'https://boxivora.com' + home },
+          { position: 2, name: current, item: 'https://boxivora.com' + path },
+        ],
+      });
+    }
+  }
+});
