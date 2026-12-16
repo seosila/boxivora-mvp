@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import MaterialCalculator from './MaterialCalculator';
+import {materialTools,materialPath} from '../lib/material-content';
+import type {MaterialKind} from '../lib/materials';
+import type {Language} from '../lib/wood-content';
+interface Props {kind:MaterialKind;lang:Language}
+const {kind,lang}=Astro.props;
+const tool=materialTools.find(t=>t.kind===kind)!;
+const page=tool[lang];
+const l={en:['Home','How to calculate','Worked example','Important limitations','Frequently asked questions','Related calculators','Methodology'],de:['Startseite','So berechnest du den Bedarf','Rechenbeispiel','Wichtige Hinweise','Häufige Fragen','Weitere Rechner','Berechnungsmethoden'],ro:['Acasă','Cum se calculează','Exemplu de calcul','Limite importante','Întrebări frecvente','Calculatoare similare','Metodologie']}[lang];
+const home=lang==='en'?'/':'/'+lang+'/';
+const existing={en:[['/square-footage-calculator/','Square Footage Calculator'],['/concrete-volume-calculator/','Concrete Volume Calculator'],['/volume-calculator/','Volume Calculator']],de:[['/de/quadratmeter-berechnen/','Quadratmeter berechnen'],['/de/betonrechner/','Betonrechner'],['/de/volumen-berechnen/','Volumen berechnen']],ro:[['/ro/calculator-metri-patrati/','Calculator metri pătrați'],['/ro/calculator-beton/','Calculator beton'],['/ro/calculator-volum/','Calculator volum']]}[lang];
+const methodology={en:'/methodology/',de:'/de/berechnungsmethoden/',ro:'/ro/metodologie/'}[lang];
+---
+<Site title={page.title} description={page.description} application german={lang==='de'} romanian={lang==='ro'}>
+ <div class="wrap tool-page"><nav class="tool-breadcrumb" aria-label={lang==='en'?'Breadcrumb':lang==='de'?'Brotkrumennavigation':'Navigare ierarhică'}><a href={home}>{l[0]}</a><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
+ <div class="page-intro"><h1>{page.title}</h1><p>{page.description}</p></div>
+ <MaterialCalculator kind={kind} lang={lang} client:load/>
+ <article class="reading"><h2>{l[1]}</h2><p>{page.method}</p><h2>{l[2]}</h2><p>{page.example}</p><h2>{l[3]}</h2><p>{page.note}</p><p><a href={methodology}>{l[6]}</a></p><h2>{l[4]}</h2><h3>{page.question}</h3><p>{page.answer}</p><h2>{l[5]}</h2><ul>{materialTools.filter(t=>t.kind!==kind).map(t=><li><a href={materialPath(t,lang)}>{t[lang].title}</a></li>)}{existing.map(([href,title])=><li><a href={href}>{title}</a></li>)}</ul></article></div>
+</Site>

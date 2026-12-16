@@ -1,3 +1,4 @@
+import { materialTools } from './material-content';
 import { woodTools } from './wood-content';
 import { calculatorCategories } from './categories';
 import { germanMoreTools } from './german-more';
@@ -42,6 +43,7 @@ const germanFirstTools = {
 export const germanTools = { ...germanFirstTools, ...germanMoreTools };
 export const germanRoutes = [
   ...Object.entries(germanTools).map(([slug, tool]) => ({ path: '/de/' + slug + '/', ...tool })),
+  ...materialTools.map(t => ({path:'/de/'+t.de.slug+'/',english:'/'+t.en.slug+'/',kind:t.kind,title:t.de.title,description:t.de.description})),
   ...woodTools.map(t => ({ path: '/de/' + t.de.slug + '/', english: '/' + t.en.slug + '/', kind: t.kind, title: t.de.title, description: t.de.description })),
 ];
 export const germanMethodologyPath = '/de/berechnungsmethoden/';

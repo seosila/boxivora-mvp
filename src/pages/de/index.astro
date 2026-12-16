@@ -5,7 +5,7 @@ import { germanCategories } from '../../lib/german';
 import { calculators } from '../../lib/content';
 const relatedLinks: Record<string, { title: string; href: string }[]> = {
   area: [{ title: 'Passende Kartongröße aus Produktmaßen ermitteln', href: '/de/kartongroesse-berechnen/' }],
-  'home-garden': [{ title: 'Bodenfläche, Paketanzahl und Kosten berechnen', href: '/de/quadratmeter-berechnen/' }],
+  'home-garden': [{ title: 'Raumfläche vor der Materialplanung berechnen', href: '/de/quadratmeter-berechnen/' }],
   'unit-converters': [
     { title: 'Kartonvolumen in Kubikeinheiten und Liter umrechnen', href: '/de/kartonvolumen-berechnen/' },
     { title: 'Kartonmaße in Kubikmeter umrechnen', href: '/de/cbm-rechner/' },
@@ -34,7 +34,7 @@ const relatedLinks: Record<string, { title: string; href: string }[]> = {
           {section.tools.map(tool => {
             const original = calculators.find(item => '/' + item.slug + '/' === tool.english);
             return <article class:list={['surface', 'tool-card', { 'solo-tool': section.tools.length === 1 }]}>
-              {original && <div class="technical"><Diagram shape={original.shape} /></div>}
+              {original && <div class="technical"><Diagram shape={original.shape} localized={{title:tool.title,description:tool.description}} /></div>}
               <div><h3><a href={tool.path}>{tool.title} <span aria-hidden="true">↗</span></a></h3><p>{tool.description}</p></div>
             </article>;
           })}

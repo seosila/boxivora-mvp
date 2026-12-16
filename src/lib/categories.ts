@@ -13,8 +13,8 @@ export const calculatorCategories = [
   },
   {
     id: 'home-garden', title: 'Home & Garden',
-    tools: calculators.filter(tool => tool.mode === 'concrete'),
-    related: [{ title: 'Estimate flooring area, packs, and cost', href: '/square-footage-calculator/' }],
+    tools: calculators.filter(tool => tool.mode === 'concrete' || tool.mode === 'materials'),
+    related: [{ title: 'Measure room area before planning materials', href: '/square-footage-calculator/' }],
   },
   {
     id: 'pools-tanks', title: 'Pools & Tanks',

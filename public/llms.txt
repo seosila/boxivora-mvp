@@ -82,3 +82,11 @@ The calculators provide estimates based on user inputs, formulas and unit conver
 - [Calculator paleți](https://boxivora.com/ro/calculator-paleti/)
 - [Calculator dimensiune cutie](https://boxivora.com/ro/calculator-dimensiune-cutie/)
 - [Calculator ambalare cutii](https://boxivora.com/ro/calculator-ambalare-cutii/)
+
+## Material and renovation calculators / Material- und Renovierungsrechner / Calculatoare pentru renovare
+
+- [Cubic Yard Calculator](https://boxivora.com/cubic-yard-calculator/) – bulk material volume, allowance and cost. [Deutsch](https://boxivora.com/de/kubikyard-schuettgut-rechner/) · [Română](https://boxivora.com/ro/calculator-yarzi-cubi-materiale/)
+- [Tile Calculator](https://boxivora.com/tile-calculator/) – tile grid, joints, allowance and boxes. [Deutsch](https://boxivora.com/de/fliesenrechner/) · [Română](https://boxivora.com/ro/calculator-gresie-faianta/)
+- [Flooring Calculator](https://boxivora.com/flooring-calculator/) – packs, underlay, skirting and installation cost. [Deutsch](https://boxivora.com/de/bodenbelag-rechner/) · [Română](https://boxivora.com/ro/calculator-parchet-pardoseala/)
+- [Paint Calculator](https://boxivora.com/paint-calculator/) – wall and ceiling area, coats, coverage and containers. [Deutsch](https://boxivora.com/de/farbe-berechnen/) · [Română](https://boxivora.com/ro/calculator-vopsea-lavabila/)
+- [Gravel Calculator](https://boxivora.com/gravel-calculator/) – bulk volume, supplier density, weight and cost. [Deutsch](https://boxivora.com/de/kiesrechner/) · [Română](https://boxivora.com/ro/calculator-pietris/)
