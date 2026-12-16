@@ -1,3 +1,4 @@
+import { materialTools } from './material-content';
 import { calculatorCategories } from './categories';
 import { germanRoutes, germanTools } from './german';
 import { woodTools } from './wood-content';
@@ -28,6 +29,7 @@ export const romanianLegacy: Entry[] = Object.entries(germanTools).map(([,g])=>{
 });
 export const romanianRoutes = [
  ...romanianLegacy.map(t=>({...t,path:'/ro/'+t.slug+'/'})),
+ ...materialTools.map(t=>({...t.ro,kind:t.kind,english:'/'+t.en.slug+'/',path:'/ro/'+t.ro.slug+'/'})),
  ...woodTools.map(t=>({...t.ro,kind:t.kind,english:'/'+t.en.slug+'/',path:'/ro/'+t.ro.slug+'/'})),
 ];
 const names=['Suprafețe și dimensiuni','Volum și capacitate','Casă și grădină','Piscine și rezervoare','Transport și ambalare','Conversii de unități','Lemn și cherestea'];

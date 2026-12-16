@@ -23,13 +23,13 @@ All calculator inputs and results are processed locally in the browser. Results 
 
 | Category | Tools |
 | --- | --- |
-| Area and materials | [Square footage](https://boxivora.com/square-footage-calculator/), [Concrete volume](https://boxivora.com/concrete-volume-calculator/) |
+| Area and materials | [Square footage](https://boxivora.com/square-footage-calculator/), [Concrete volume](https://boxivora.com/concrete-volume-calculator/), [Cubic yards](https://boxivora.com/cubic-yard-calculator/), [Tile](https://boxivora.com/tile-calculator/), [Flooring](https://boxivora.com/flooring-calculator/), [Paint](https://boxivora.com/paint-calculator/), [Gravel](https://boxivora.com/gravel-calculator/) |
 | Volume and geometry | [Volume](https://boxivora.com/volume-calculator/), [Cubic feet](https://boxivora.com/cubic-feet-calculator/), [Cylinder](https://boxivora.com/cylinder-volume-calculator/), [Sphere](https://boxivora.com/sphere-volume-calculator/), [Cone](https://boxivora.com/cone-volume-calculator/), [Rectangular prism](https://boxivora.com/rectangular-prism-volume-calculator/) |
 | Water capacity | [Pool](https://boxivora.com/pool-volume-calculator/), [Tank](https://boxivora.com/tank-volume-calculator/), [Aquarium](https://boxivora.com/aquarium-volume-calculator/) |
 | Packaging and logistics | [CBM](https://boxivora.com/cbm-calculator/), [Dimensional weight](https://boxivora.com/dimensional-weight-calculator/), [Box volume](https://boxivora.com/box-volume-calculator/), [Pallet](https://boxivora.com/pallet-calculator/), [Box size](https://boxivora.com/box-size-calculator/), [Box packing](https://boxivora.com/box-packing-calculator/) |
 | Wood and timber | [Board feet](https://boxivora.com/board-foot-calculator/), [Log volume](https://boxivora.com/log-volume-calculator/), [Firewood cords](https://boxivora.com/firewood-cord-calculator/), [Wood converter](https://boxivora.com/wood-volume-converter/), [Log board feet](https://boxivora.com/log-board-foot-calculator/) |
 
-All 22 calculators are available in English, German and Romanian, with localized units, practical explanations and diagrams.
+All 27 calculators are available in English, German and Romanian, with localized units, practical explanations and diagrams.
 
 ## Technology
 
@@ -89,4 +89,4 @@ The public website is the production service. This repository documents its impl
 
 ## Three-language catalog and timber calculators
 
-EN, DE and RO contain the same 22-tool catalog. The five timber tools share the same React UI logic and calculation functions in `src/lib/wood.ts`, with localized labels, examples, units and paths in `src/lib/wood-content.ts`. Romanian uses the existing global indexability flag; German retains its separate existing flag. Romanian sitemap: https://boxivora.com/sitemap-ro.xml. Solid wood and stacked/loose firewood are distinguished; packing factors are editable estimates. Log yield formulas are estimates and are not official commercial scaling tables.
+EN, DE and RO contain the same 27-tool catalog. The five timber tools share the same React UI logic and calculation functions in `src/lib/wood.ts`, with localized labels, examples, units and paths in `src/lib/wood-content.ts`. Romanian uses the existing global indexability flag; German retains its separate existing flag. Romanian sitemap: https://boxivora.com/sitemap-ro.xml. Solid wood and stacked/loose firewood are distinguished; packing factors are editable estimates. Log yield formulas are estimates and are not official commercial scaling tables.

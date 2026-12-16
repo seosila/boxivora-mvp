@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateMaterials,type Options,type Row} from '../src/lib/materials.ts';
+const opts:Options={waste:10,tileL:60,tileW:60,gap:3,perBox:4,packCoverage:2.2,underlayCoverage:10,trimLength:2.4,coats:2,coverage:10,container:5,density:1.6,price:0,underlayPrice:0,trimPrice:0,labor:0,delivery:0};
+const row:Row={length:4,width:3,depth:2.5,deduction:0,edge:0,ceiling:false};
+const val=(r:ReturnType<typeof calculateMaterials>,key:string)=>r?.find(x=>x.key===key)?.value;
+const close=(actual:number|undefined,expected:number)=>assert.ok(actual!==undefined&&Math.abs(actual-expected)<1e-8,`${actual} != ${expected}`);
+test('bulk yd³ and mixed layers; order and cost',()=>{const r=calculateMaterials('yards','imperial',[{...row,length:12,width:9,depth:4}],{...opts,price:45,delivery:20});close(val(r,'orderVolume'),36/27*1.1);close(val(r,'totalCost'),86);});
+test('gravel mass is based on explicit supplier density',()=>{const r=calculateMaterials('gravel','metric',[{...row,length:10,width:3,depth:5}],{...opts,price:40,delivery:20});close(val(r,'orderVolume'),1.65);close(val(r,'mass'),2.64);close(val(r,'totalCost'),125.6);assert.equal(calculateMaterials('gravel','metric',[row],{...opts,density:0}),null);});
+test('tile grid and whole boxes',()=>{const r=calculateMaterials('tile','metric',[row],opts);assert.equal(val(r,'tilesBase'),35);assert.equal(val(r,'tilesNeeded'),39);assert.equal(val(r,'boxes'),10);assert.equal(val(r,'buyTiles'),40);});
+test('floor covering, accessory and labor costs',()=>{const r=calculateMaterials('flooring','metric',[{...row,length:5,width:4,deduction:2,edge:1}],{...opts,price:20,underlayPrice:10,trimPrice:5,labor:10});assert.equal(val(r,'packs'),9);assert.equal(val(r,'rolls'),2);assert.equal(val(r,'trim'),8);close(val(r,'totalCost'),420);});
+test('paint with openings, coats, containers and ceiling',()=>{const r=calculateMaterials('paint','metric',[{...row,deduction:4}],opts);close(val(r,'paint'),6.82);assert.equal(val(r,'containers'),2);close(val(calculateMaterials('paint','metric',[{...row,deduction:4,ceiling:true}],opts),'netArea'),43);});
+test('invalid geometry, overflow, allowance and deduction',()=>{assert.equal(calculateMaterials('yards','metric',[{...row,depth:0}],opts),null);assert.equal(calculateMaterials('flooring','metric',[{...row,deduction:13}],opts),null);assert.equal(calculateMaterials('tile','metric',[row],{...opts,perBox:1.5}),null);assert.equal(calculateMaterials('paint','metric',[row],{...opts,coverage:0}),null);assert.equal(calculateMaterials('paint','metric',[row],{...opts,waste:101}),null);});

@@ -1,4 +1,6 @@
 ---
+import MaterialToolPage from '../../components/MaterialToolPage.astro';
+import { materialTools } from '../../lib/material-content';
 import WoodToolPage from '../../components/WoodToolPage.astro';
 import { woodTools } from '../../lib/wood-content';
 import GermanCalculator from '../../components/GermanCalculator';
@@ -7,9 +9,9 @@ import Site from '../../layouts/Site.astro';
 import { germanRoutes, germanTools } from '../../lib/german';
 
 export function getStaticPaths() {
-  return [...Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool, wood: undefined } })), ...woodTools.map(t=>({params:{calculator:t.de.slug},props:{tool:undefined,wood:t.kind}}))];
+  return [...Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool, wood: undefined } })), ...materialTools.map(t=>({params:{calculator:t.de.slug},props:{tool:undefined,wood:undefined,material:t.kind}})), ...woodTools.map(t=>({params:{calculator:t.de.slug},props:{tool:undefined,wood:t.kind}}))];
 }
-const { tool, wood } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools], wood?: import('../../lib/wood').WoodKind };
+const { tool, wood, material } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools], material?: import('../../lib/materials').MaterialKind, wood?: import('../../lib/wood').WoodKind };
 const metaTitles: Record<string, string> = {
   volume: 'Volumen berechnen – kostenloser Online-Rechner',
   cylinder: 'Zylindervolumen berechnen – Liter & Kubikmeter',
@@ -23,7 +25,7 @@ const relatedPaths = tool && 'related' in tool ? tool.related.map(slug => '/de/'
 ];
 const related = germanRoutes.filter(item => item.kind !== tool?.kind && relatedPaths.includes(item.path));
 ---
-{wood ? <WoodToolPage kind={wood} lang="de" /> : <Site german application title={tool.title} metaTitle={metaTitles[tool.kind] ?? tool.title} description={tool.description}>
+{material ? <MaterialToolPage kind={material} lang="de" /> : wood ? <WoodToolPage kind={wood} lang="de" /> : <Site german application title={tool.title} metaTitle={metaTitles[tool.kind] ?? tool.title} description={tool.description}>
   <div class="wrap tool-page">
     <nav class="tool-breadcrumb" aria-label="Brotkrumennavigation">
       <a href="/de/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span>
@@ -37,6 +39,7 @@ const related = germanRoutes.filter(item => item.kind !== tool?.kind && relatedP
       {tool.kind === 'pool' && <p>Für andere zylindrische Behälter kannst du das <a href="/de/zylindervolumen-berechnen/">Zylindervolumen aus Durchmesser und Höhe berechnen</a>.</p>}
       <p>Mehr zu <a href="/de/berechnungsmethoden/">Formeln, Umrechnungen und Rundung</a>.</p>
       <h2>Weitere Rechner</h2>
+      {(['area','volume','concrete','cubic'].includes(tool.kind)) && <ul>{materialTools.filter(t=>tool.kind==='area'?['tile','flooring','paint'].includes(t.kind):['yards','gravel'].includes(t.kind)).map(t=><li><a href={'/de/'+t.de.slug+'/'}>{t.de.title}</a></li>)}</ul>}
       <ul>{related.map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
     </article>
   </div>
