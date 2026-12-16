@@ -35,4 +35,5 @@ export const calculatorCategories = [
       { title: 'Choose a cubic result unit for a solid', href: '/volume-calculator/' },
     ],
   },
+  { id: 'wood', title: 'Wood & Timber', tools: calculators.filter(tool => tool.mode === 'wood'), related: [] },
 ] as const;

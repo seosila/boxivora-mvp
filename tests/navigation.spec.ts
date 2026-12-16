@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { calculators } from '../src/lib/content';
 
-const names = ['Area & Dimensions', 'Volume & Capacity', 'Home & Garden', 'Pools & Tanks', 'Shipping & Packaging', 'Unit Converters'];
+const names = ['Area & Dimensions', 'Volume & Capacity', 'Home & Garden', 'Pools & Tanks', 'Shipping & Packaging', 'Unit Converters', 'Wood & Timber'];
 
-test('desktop navigation contains six categories and the catalog lists each tool once', async ({ page }) => {
+test('desktop navigation contains seven categories and the catalog lists each tool once', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Calculator categories' });

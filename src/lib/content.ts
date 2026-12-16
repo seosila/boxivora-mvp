@@ -1,3 +1,4 @@
+import { woodEnglish } from './wood-content';
 import { geometryCalculators } from './geometry-content';
 import { shippingCalculators } from './shipping-content';
 
@@ -46,4 +47,5 @@ export const calculators = [
   },
   ...geometryCalculators,
   ...shippingCalculators,
+  ...woodEnglish,
 ] as const;

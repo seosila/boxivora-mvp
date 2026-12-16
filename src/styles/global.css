@@ -128,3 +128,9 @@ footer { border-top: 1px solid #dcd5c7; background: white; }
 
 /* Allow long localized headings to wrap on narrow screens. */
 .info-page h1 { overflow-wrap: anywhere; hyphens: auto; }
+
+.language-links { display:flex; flex-wrap:nowrap; gap:.4rem; align-items:center; font-size:.85rem; }
+.site-header .header-inner { gap:.4rem .7rem; }
+@media (min-width:1000px){ .site-header .category-nav-desktop { gap:.35rem .7rem; font-size:.88rem; } }
+.wood-table table { width:100%; min-width:28rem; border-collapse:collapse; }
+.wood-table th,.wood-table td { border-bottom:1px solid #c9c2b5; padding:.45rem; text-align:right; }

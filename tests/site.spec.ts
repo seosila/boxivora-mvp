@@ -75,7 +75,7 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   const xml = await request.get('/sitemap.xml');
   expect(xml.ok()).toBe(true);
   const sitemap = await xml.text();
-  expect(sitemap.match(/<loc>/g)).toHaveLength(20);
+  expect(sitemap.match(/<loc>/g)).toHaveLength(25);
   expect(sitemap).toContain('/about/');
   expect(sitemap).toContain('/cubic-feet-calculator/');
   expect(sitemap).toContain('/pool-volume-calculator/');
@@ -92,7 +92,7 @@ test('serves robots and sitemap and omits launch placeholders from sitemap', asy
   const german = await request.get('/sitemap-de.xml');
   expect(german.ok()).toBe(true);
   const germanSitemap = await german.text();
-  expect(germanSitemap.match(/<loc>/g)).toHaveLength(20);
+  expect(germanSitemap.match(/<loc>/g)).toHaveLength(25);
   expect(germanSitemap).toContain('/de/ueber-uns/');
   expect(germanSitemap).not.toMatch(/datenschutz|kontakt|nutzungsbedingungen/);
 });

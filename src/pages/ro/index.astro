@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import Diagram from '../../components/Diagram';
+import { romanianCategories } from '../../lib/romanian';
+import { calculators } from '../../lib/content';
+---
+<Site romanian title="Calculatoare de volum, suprafețe și dimensiuni" metaTitle="Calculatoare online gratuite pentru volum, suprafețe și dimensiuni" description="Calculează suprafețe, volume, dimensiuni, necesar de beton, cherestea și volume de transport. Calculatoare gratuite, fără înregistrare.">
+  <section class="hero"><div class="wrap hero-grid"><div><h1>Calculatoare de volum,<br/>suprafețe și dimensiuni</h1><p><strong>Măsoară. Calculează. Vizualizează.</strong><br/>Calculatoare vizuale gratuite pentru măsurători, materiale și proiecte cotidiene.</p><a class="primary" href="#calculatoare">Alege un calculator <span aria-hidden="true">↓</span></a></div><div class="hero-art"><img src="/measurement.svg" width="520" height="340" alt="Desen izometric al unei cutii cu lungime, lățime și înălțime"/></div></div></section>
+  <div id="calculatoare" class="wrap calculator-catalog">{romanianCategories.map(section=><section id={section.id} class="catalog-section" tabindex="-1" aria-labelledby={section.id+'-heading'}><h2 id={section.id+'-heading'}>{section.title}</h2><div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{section.tools.map(tool=>{const original=calculators.find(item=>'/'+item.slug+'/'===tool.english);return <article class:list={['surface','tool-card',{'solo-tool':section.tools.length===1}]}>{original&&<div class="technical"><Diagram shape={original.shape} localized={{title:tool.title,description:tool.description}}/></div>}<div><h3><a href={tool.path}>{tool.title} <span aria-hidden="true">↗</span></a></h3><p>{tool.description}</p></div></article>})}</div></section>)}</div>
+</Site>

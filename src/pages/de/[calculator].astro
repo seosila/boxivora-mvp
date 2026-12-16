@@ -1,13 +1,15 @@
 ---
+import WoodToolPage from '../../components/WoodToolPage.astro';
+import { woodTools } from '../../lib/wood-content';
 import GermanCalculator from '../../components/GermanCalculator';
 import GermanMoreCalculator from '../../components/GermanMoreCalculator';
 import Site from '../../layouts/Site.astro';
 import { germanRoutes, germanTools } from '../../lib/german';
 
 export function getStaticPaths() {
-  return Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool } }));
+  return [...Object.entries(germanTools).map(([calculator, tool]) => ({ params: { calculator }, props: { tool, wood: undefined } })), ...woodTools.map(t=>({params:{calculator:t.de.slug},props:{tool:undefined,wood:t.kind}}))];
 }
-const { tool } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools] };
+const { tool, wood } = Astro.props as { tool: (typeof germanTools)[keyof typeof germanTools], wood?: import('../../lib/wood').WoodKind };
 const metaTitles: Record<string, string> = {
   volume: 'Volumen berechnen – kostenloser Online-Rechner',
   cylinder: 'Zylindervolumen berechnen – Liter & Kubikmeter',
@@ -16,12 +18,12 @@ const metaTitles: Record<string, string> = {
   packing: 'Karton-Packrechner – wie viele Produkte passen?',
   cubic: 'Kubikfuß berechnen – Volumen in ft³',
 };
-const relatedPaths = 'related' in tool ? tool.related.map(slug => '/de/' + slug + '/') : [
+const relatedPaths = tool && 'related' in tool ? tool.related.map(slug => '/de/' + slug + '/') : [
   '/de/quadratmeter-berechnen/', '/de/volumen-berechnen/', '/de/zylindervolumen-berechnen/', '/de/pool-rechner/',
 ];
-const related = germanRoutes.filter(item => item.kind !== tool.kind && relatedPaths.includes(item.path));
+const related = germanRoutes.filter(item => item.kind !== tool?.kind && relatedPaths.includes(item.path));
 ---
-<Site german application title={tool.title} metaTitle={metaTitles[tool.kind] ?? tool.title} description={tool.description}>
+{wood ? <WoodToolPage kind={wood} lang="de" /> : <Site german application title={tool.title} metaTitle={metaTitles[tool.kind] ?? tool.title} description={tool.description}>
   <div class="wrap tool-page">
     <nav class="tool-breadcrumb" aria-label="Brotkrumennavigation">
       <a href="/de/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span>
@@ -38,4 +40,4 @@ const related = germanRoutes.filter(item => item.kind !== tool.kind && relatedPa
       <ul>{related.map(item => <li><a href={item.path}>{item.title}</a></li>)}</ul>
     </article>
   </div>
-</Site>
+</Site>}

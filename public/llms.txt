@@ -1,6 +1,6 @@
 # Boxivora
 
-> Free online calculators for volume, area, dimensions, construction, water capacity, shipping and packaging, available in English and German.
+> Free online calculators for volume, area, dimensions, construction, water capacity, shipping, packaging and timber, available in English, German and Romanian.
 
 The calculators provide estimates based on user inputs, formulas and unit conversions. Consult the methodology and verify results for professional or safety-critical use.
 
@@ -49,3 +49,36 @@ The calculators provide estimates based on user inputs, formulas and unit conver
 - [Palettenrechner: Kartons pro Palette](https://boxivora.com/de/palettenrechner/): Berechne Kartons pro Lage, mögliche Lagen und Stückzahl auf einer Palette. Berücksichtige Ladehöhe und optional die Nutzlast.
 - [Kartongröße berechnen](https://boxivora.com/de/kartongroesse-berechnen/): Finde die Mindest-Innenmaße eines Versandkartons für dein Produkt einschließlich Polsterung und schätze die Außenmaße.
 - [Packrechner: Stückzahl pro Karton](https://boxivora.com/de/karton-packrechner/): Berechne, wie viele gleich große Produkte in einen Karton passen. Vergleiche Ausrichtungen und berücksichtige eine optionale Gewichtsgrenze.
+
+## Wood and timber calculators / Holz und Brennholz / Lemn și cherestea
+
+- [Board Foot Calculator](https://boxivora.com/board-foot-calculator/): Board volume and price, multiple sizes. [Deutsch](https://boxivora.com/de/schnittholz-rechner/) · [Română](https://boxivora.com/ro/calculator-cubaj-cherestea/)
+- [Log Volume Calculator](https://boxivora.com/log-volume-calculator/): Huber midpoint volume and table. [Deutsch](https://boxivora.com/de/festmeter-rechner/) · [Română](https://boxivora.com/ro/tabel-calcul-metru-cub-lemn/)
+- [Firewood Cord Calculator](https://boxivora.com/firewood-cord-calculator/): Stacked volume, cords and estimated solid volume. [Deutsch](https://boxivora.com/de/brennholz-rechner/) · [Română](https://boxivora.com/ro/calculator-lemn-de-foc/)
+- [Wood Volume Converter](https://boxivora.com/wood-volume-converter/): Solid, stacked and loose volume with editable packing fractions. [Deutsch](https://boxivora.com/de/festmeter-raummeter-rechner/) · [Română](https://boxivora.com/ro/calculator-metru-ster-metru-cub/)
+- [Log Board Foot Calculator](https://boxivora.com/log-board-foot-calculator/): Comparative formula estimates under Doyle, Scribner and International ¼-inch rules. [Deutsch](https://boxivora.com/de/rundholz-board-feet-rechner/) · [Română](https://boxivora.com/ro/calculator-randament-debitare-busteni/)
+
+- [Romanian calculator catalog](https://boxivora.com/ro/)
+- [Romanian sitemap](https://boxivora.com/sitemap-ro.xml)
+
+## Română
+
+- [Despre Boxivora](https://boxivora.com/ro/despre/)
+- [Metodologie](https://boxivora.com/ro/metodologie/)
+- [Calculator metri pătrați](https://boxivora.com/ro/calculator-metri-patrati/)
+- [Calculator volum](https://boxivora.com/ro/calculator-volum/)
+- [Calculator volum cilindru](https://boxivora.com/ro/calculator-volum-cilindru/)
+- [Calculator volum piscină](https://boxivora.com/ro/calculator-volum-piscina/)
+- [Calculator picioare cubice](https://boxivora.com/ro/calculator-picioare-cubice/)
+- [Calculator volum rezervor](https://boxivora.com/ro/calculator-volum-rezervor/)
+- [Calculator volum acvariu](https://boxivora.com/ro/calculator-volum-acvariu/)
+- [Calculator beton](https://boxivora.com/ro/calculator-beton/)
+- [Calculator volum sferă](https://boxivora.com/ro/calculator-volum-sfera/)
+- [Calculator volum con](https://boxivora.com/ro/calculator-volum-con/)
+- [Calculator volum paralelipiped](https://boxivora.com/ro/calculator-volum-paralelipiped/)
+- [Calculator CBM pentru transport](https://boxivora.com/ro/calculator-cbm/)
+- [Calculator greutate volumetrică](https://boxivora.com/ro/calculator-greutate-volumetrica/)
+- [Calculator volum cutie](https://boxivora.com/ro/calculator-volum-cutie/)
+- [Calculator paleți](https://boxivora.com/ro/calculator-paleti/)
+- [Calculator dimensiune cutie](https://boxivora.com/ro/calculator-dimensiune-cutie/)
+- [Calculator ambalare cutii](https://boxivora.com/ro/calculator-ambalare-cutii/)
