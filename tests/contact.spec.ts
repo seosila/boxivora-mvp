@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('contact preview hides the recipient and disables delivery when no endpoint is configured', async ({ page }) => {
-  test.skip(Boolean(process.env.BOXIVORA_FORMSPREE_ID), 'Unconfigured build only');
+  test.skip(Boolean(process.env.BOXIVORA_FORMSPREE_ID) || process.env.BOXIVORA_INDEXABLE === 'true', 'Unconfigured preview build only');
   await page.goto('/contact/');
   await expect(page.getByLabel('Your email')).toBeVisible();
   await expect(page.getByLabel('Message')).toBeVisible();
@@ -36,3 +36,14 @@ for (const status of [200, 429]) {
     expect(posts).toBe(1);
   });
 }
+
+test('production contact form is enabled in all three languages', async ({ page }) => {
+  test.skip(process.env.BOXIVORA_INDEXABLE !== 'true' || Boolean(process.env.BOXIVORA_FORMSPREE_ID), 'Production default build only');
+  for (const path of ['/contact/', '/de/kontakt/', '/ro/contact/']) {
+    await page.goto(path);
+    await expect(page.locator('form[data-contact-form]')).toHaveAttribute('action', 'https://formspree.io/f/mgayayny');
+    await expect(page.locator('form[data-contact-form] button[type=submit]')).toBeEnabled();
+    await expect(page.locator('#contact-preview')).toHaveCount(0);
+    expect(await page.content()).not.toMatch(/mailto:|gmail\.com/i);
+  }
+});

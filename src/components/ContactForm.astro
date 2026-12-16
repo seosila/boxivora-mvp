@@ -1,7 +1,10 @@
 ---
 interface Props { german?: boolean; romanian?: boolean }
 const { german = false, romanian = false } = Astro.props;
-const formId = import.meta.env.BOXIVORA_FORMSPREE_ID?.trim();
+// The production form ID is public (it is rendered in the form action).
+// Keep local/preview delivery disabled unless explicitly enabled for a test.
+const production = import.meta.env.BOXIVORA_INDEXABLE === 'true';
+const formId = import.meta.env.BOXIVORA_FORMSPREE_ID?.trim() || (production ? 'mgayayny' : undefined);
 if (formId && !/^[a-z0-9]+$/i.test(formId)) {
   throw new Error('BOXIVORA_FORMSPREE_ID must contain only the Formspree form ID.');
 }

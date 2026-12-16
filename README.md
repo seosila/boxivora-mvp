@@ -75,7 +75,7 @@ Preview the static build with `pnpm preview --host 127.0.0.1 --port 4321`. Build
 
 Preview builds are non-indexable by default. On an approved production build, set `BOXIVORA_INDEXABLE=true` and `BOXIVORA_DE_INDEXABLE=true`. Contact and legal pages retain their configured robots directives. Upload only `dist/` to Cloudflare Pages; preserve the existing canonical redirect and host-specific headers.
 
-The optional contact form uses a dedicated Formspree form ID via `BOXIVORA_FORMSPREE_ID`. Leave it unset to disable delivery on local previews. Manage notification recipients privately. For isolated browser delivery tests, use `boxivoratest` as the dummy form ID for both build and test commands; remove it afterward.
+Production builds (`BOXIVORA_INDEXABLE=true`) use the existing public Boxivora Formspree endpoint across all languages. Local previews disable delivery unless explicitly configured via `BOXIVORA_FORMSPREE_ID`. Manage notification recipients privately. For isolated browser delivery tests, use `boxivoratest` as the dummy form ID for both build and test commands; remove it afterward.
 
 The separate `cloudflare/www-redirect.json` rule preserves the path and query when redirecting www to the apex domain.
 
