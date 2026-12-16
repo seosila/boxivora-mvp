@@ -1,4 +1,5 @@
 ---
+import WoodToolPage from '../components/WoodToolPage.astro';
 import Site from '../layouts/Site.astro';
 import Calculator from '../components/Calculator';
 import PoolCalculator from '../components/PoolCalculator';
@@ -20,7 +21,7 @@ import { calculators } from '../lib/content';
 export function getStaticPaths() {
   return calculators.map(tool => ({ params: { calculator: tool.slug }, props: { tool } }));
 }
-const { tool } = Astro.props;
+const { tool } = Astro.props as { tool: (typeof calculators)[number] };
 const metaTitles: Record<string, string> = {
   'square-footage-calculator': 'Square Footage Calculator with Feet & Inches',
   'volume-calculator': 'Volume Calculator for 6 Shapes – Free Online',
@@ -33,7 +34,7 @@ const metaTitles: Record<string, string> = {
   'concrete-volume-calculator': 'Concrete Volume Calculator – Yards & Bags',
 };
 ---
-<Site title={tool.title} metaTitle={metaTitles[tool.slug] ?? tool.title} description={tool.description} application>
+{tool.mode === 'wood' ? <WoodToolPage kind={tool.kind} lang="en" /> : <Site title={tool.title} metaTitle={metaTitles[tool.slug] ?? tool.title} description={tool.description} application>
   <div class="wrap tool-page">
     <nav class="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
     <div class="page-intro"><h1>{tool.title}</h1><p>{tool.description}</p></div>
@@ -75,4 +76,4 @@ const metaTitles: Record<string, string> = {
           tool.mode === 'volume' ? another.mode !== 'shipping' : another.mode !== 'geometry' && another.mode !== 'shipping')).map(another => <li><a href={'/' + another.slug + '/'}>{another.title}</a></li>)}</ul>
     </article>
   </div>
-</Site>
+</Site>}

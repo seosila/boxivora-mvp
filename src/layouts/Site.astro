@@ -1,12 +1,15 @@
 ---
 import '../styles/global.css';
 import CategoryNav from '../components/CategoryNav.astro';
-import { germanCategories, languagePair } from '../lib/german';
+import { germanCategories } from '../lib/german';
+import { romanianCategories, languageTriplet } from '../lib/romanian';
 import { calculatorCategories } from '../lib/categories';
-const { title, metaTitle = title, description, noindex = false, application = false, notFound = false, german = false } = Astro.props;
-const pair = languagePair(Astro.url.pathname);
-const language = german ? 'de' : 'en-US';
-const homePath = german ? '/de/' : '/';
+const { title, metaTitle = title, description, noindex = false, application = false, notFound = false, german = false, romanian = false } = Astro.props;
+const pair = languageTriplet(Astro.url.pathname);
+const lang = romanian ? 'ro' : german ? 'de' : 'en';
+const homeLabel = romanian ? 'Acasă' : german ? 'Startseite' : 'Home';
+const language = romanian ? 'ro' : german ? 'de' : 'en-US';
+const homePath = romanian ? '/ro/' : german ? '/de/' : '/';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const socialImage = new URL(german ? '/og-de.png' : '/og-en.png', Astro.site).href;
 const socialAlt = german ? 'Boxivora: Messen, Berechnen, Visualisieren' : 'Boxivora: Measure, Calculate, Visualise';
@@ -14,19 +17,18 @@ const home = new URL(homePath, Astro.site).href;
 const pageTitle = metaTitle + ' | Boxivora';
 const germanIndexable = import.meta.env.BOXIVORA_DE_INDEXABLE === 'true';
 const indexable = import.meta.env.BOXIVORA_INDEXABLE === 'true' && !noindex && (!german || germanIndexable);
-const showLanguageSwitch = german || germanIndexable || import.meta.env.DEV;
-const alternate = pair && (german ? pair.english : pair.path);
+const languages = [{key:'en', code:'en-US', label:'English', short:'EN'},{key:'de',code:'de',label:'Deutsch',short:'DE'},{key:'ro',code:'ro',label:'Română',short:'RO'}] as const;
 const siteUrl = new URL('/', Astro.site).href;
-const website = { '@type': 'WebSite', '@id': siteUrl + '#website', name: 'Boxivora', url: siteUrl, inLanguage: ['en-US', 'de'] };
+const website = { '@type': 'WebSite', '@id': siteUrl + '#website', name: 'Boxivora', url: siteUrl, inLanguage: ['en-US', 'de', 'ro'] };
 const isHome = Astro.url.pathname === homePath;
 const breadcrumb = {
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: german ? 'Startseite' : 'Home', item: home },
+    { '@type': 'ListItem', position: 1, name: homeLabel, item: home },
     { '@type': 'ListItem', position: 2, name: title, item: canonical },
   ],
 };
-const catalog = german
+const catalog = romanian ? romanianCategories.flatMap(section => section.tools.map(tool => ({ name:tool.title,url:new URL(tool.path,Astro.site).href }))) : german
   ? germanCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL(tool.path, Astro.site).href })))
   : calculatorCategories.flatMap(section => section.tools.map(tool => ({ name: tool.title, url: new URL('/' + tool.slug + '/', Astro.site).href })));
 const schema = application ? {
@@ -37,7 +39,7 @@ const schema = application ? {
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
       inLanguage: language, isAccessibleForFree: true,
       browserRequirements: 'Requires JavaScript',
-      offers: { '@type': 'Offer', price: 0, priceCurrency: german ? 'EUR' : 'USD' },
+      offers: { '@type': 'Offer', price: 0, priceCurrency: romanian ? 'RON' : german ? 'EUR' : 'USD' },
     },
     breadcrumb,
   ],
@@ -70,17 +72,16 @@ const schema = application ? {
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
   {!notFound && <link rel="canonical" href={canonical} />}
-  {indexable && germanIndexable && pair && <>
-    <link rel="alternate" hreflang="en-US" href={new URL(pair.english, Astro.site).href} />
-    <link rel="alternate" hreflang="de" href={new URL(pair.path, Astro.site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(pair.english, Astro.site).href} />
+  {indexable && pair && <>
+    {languages.filter(l=>l.key!=='de'||germanIndexable).map(l=><link rel="alternate" hreflang={l.code} href={new URL(pair[l.key],Astro.site).href}/>)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pair.en, Astro.site).href} />
   </>}
   <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   {!indexable && <meta name="robots" content={noindex && !notFound && import.meta.env.BOXIVORA_INDEXABLE === 'true' && (!german || germanIndexable) ? 'noindex, follow' : 'noindex, nofollow'} />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Boxivora" />
-  <meta property="og:locale" content={german ? 'de_DE' : 'en_US'} />
-  {indexable && germanIndexable && pair && <meta property="og:locale:alternate" content={german ? 'en_US' : 'de_DE'} />}
+  <meta property="og:locale" content={romanian ? 'ro_RO' : german ? 'de_DE' : 'en_US'} />
+  {indexable && pair && languages.filter(l=>l.key!==lang&&(l.key!=='de'||germanIndexable)).map(l=><meta property="og:locale:alternate" content={{en:'en_US',de:'de_DE',ro:'ro_RO'}[l.key]}/>)}
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   {!notFound && <meta property="og:url" content={canonical} />}
@@ -97,21 +98,23 @@ const schema = application ? {
   {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </head>
 <body>
-  <a class="skip" href="#main">{german ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+  <a class="skip" href="#main">{romanian?'Sari la conținut':german?'Zum Inhalt springen':'Skip to content'}</a>
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href={homePath}><img src="/mark.svg" width="32" height="32" alt="" />Boxivora</a>
-    <CategoryNav german={german} />
-    {showLanguageSwitch && alternate && <a class="language-switch" href={alternate} lang={german ? 'en-US' : 'de'}>{german ? 'English' : 'Deutsch'}</a>}
+    <CategoryNav german={german} romanian={romanian} />
+    <nav class="language-links" aria-label={romanian?'Limbi':german?'Sprachen':'Languages'}>
+      {languages.filter(l=>l.key!==lang&&(l.key!=='de'||germanIndexable||german||import.meta.env.DEV)).map(l=><a class="language-switch" href={pair?.[l.key]??(l.key==='en'?'/':'/'+l.key+'/')} lang={l.code} aria-label={l.short+' '+l.label} title={l.label}>{l.short}</a>)}
+    </nav>
   </div></header>
   <main id="main" tabindex="-1">
-    {!application && !isHome && !notFound && <nav class="wrap info-breadcrumb tool-breadcrumb" aria-label={german ? 'Brotkrumennavigation' : 'Breadcrumb'}>
-      <a href={homePath}>{german ? 'Startseite' : 'Home'}</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+    {!application && !isHome && !notFound && <nav class="wrap info-breadcrumb tool-breadcrumb" aria-label={romanian?'Navigare ierarhică':german?'Brotkrumennavigation':'Breadcrumb'}>
+      <a href={homePath}>{homeLabel}</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
     </nav>}
     <slot />
   </main>
   <footer><div class="wrap footer-inner">
     <a class="brand" href={homePath}><img src="/mark.svg" width="26" height="26" alt="" />Boxivora</a>
-    {german ? <nav aria-label="Weitere Informationen"><a href="/de/ueber-uns/">Über uns</a><a href="/de/berechnungsmethoden/">Berechnungsmethoden</a><a href="/de/nutzungsbedingungen/">Nutzungsbedingungen</a><a href="/de/datenschutz/">Datenschutz</a><a href="/de/kontakt/">Kontakt</a></nav> : <nav aria-label="Site information"><a href="/about/">About</a><a href="/methodology/">Methodology</a><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>}
+    {romanian ? <nav aria-label="Informații"><a href="/ro/despre/">Despre noi</a><a href="/ro/metodologie/">Metodologie</a><a href="/ro/termeni/">Termeni de utilizare</a><a href="/ro/confidentialitate/">Confidențialitate</a><a href="/ro/contact/">Contact</a></nav> : german ? <nav aria-label="Weitere Informationen"><a href="/de/ueber-uns/">Über uns</a><a href="/de/berechnungsmethoden/">Berechnungsmethoden</a><a href="/de/nutzungsbedingungen/">Nutzungsbedingungen</a><a href="/de/datenschutz/">Datenschutz</a><a href="/de/kontakt/">Kontakt</a></nav> : <nav aria-label="Site information"><a href="/about/">About</a><a href="/methodology/">Methodology</a><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>}
   </div></footer>
 </body>
 </html>

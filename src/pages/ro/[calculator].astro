@@ -1,0 +1,21 @@
+---
+import Site from '../../layouts/Site.astro';
+import More from '../../components/RomanianMoreCalculator';
+import Basic from '../../components/RomanianCalculator';
+import WoodToolPage from '../../components/WoodToolPage.astro';
+import { romanianLegacy, romanianRoutes } from '../../lib/romanian';
+import { woodTools } from '../../lib/wood-content';
+export function getStaticPaths(){
+ return [...romanianLegacy.map(tool=>({params:{calculator:tool.slug},props:{tool,wood:undefined}})),...woodTools.map(t=>({params:{calculator:t.ro.slug},props:{tool:undefined,wood:t.kind}}))];
+}
+const { tool, wood } = Astro.props as { tool: (typeof romanianLegacy)[number], wood?: import('../../lib/wood').WoodKind };
+const isBasic=tool&&['area','volume','cylinder','pool'].includes(tool.kind);
+---
+{wood ? <WoodToolPage kind={wood} lang="ro" /> : <Site romanian application title={tool.title} description={tool.description}>
+  <div class="wrap tool-page">
+    <nav class="tool-breadcrumb" aria-label="Navigare ierarhică"><a href="/ro/">Acasă</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
+    <div class="page-intro"><h1>{tool.title}</h1><p>{tool.description}</p></div>
+    {isBasic?<Basic kind={tool.kind as 'area'|'volume'|'cylinder'|'pool'} client:load/>:<More kind={tool.kind as import('../../lib/german-more').GermanMoreKind} client:load/>}
+    <article class="reading"><h2>Exemplu de calcul</h2><p>{tool.example}</p><p>Rezultatele sunt estimări pentru informare și planificare. Verifică dimensiunile și cerințele proiectului. Consultă <a href="/ro/metodologie/">metodologia</a>.</p><h2>Alte calculatoare</h2><ul>{romanianRoutes.filter(r=>r.english!==tool.english).map(r=><li><a href={r.path}>{r.title}</a></li>)}</ul></article>
+  </div>
+</Site>}

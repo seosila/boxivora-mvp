@@ -1,12 +1,20 @@
 ---
-interface Props { german?: boolean }
-const { german = false } = Astro.props;
+interface Props { german?: boolean; romanian?: boolean }
+const { german = false, romanian = false } = Astro.props;
 const formId = import.meta.env.BOXIVORA_FORMSPREE_ID?.trim();
 if (formId && !/^[a-z0-9]+$/i.test(formId)) {
   throw new Error('BOXIVORA_FORMSPREE_ID must contain only the Formspree form ID.');
 }
 const endpoint = formId ? 'https://formspree.io/f/' + formId : undefined;
-const copy = german ? {
+const copy = romanian ? {
+  preview:'Trimiterea prin e-mail este dezactivată în această previzualizare.',
+  email:'Adresa ta de e-mail',message:'Mesajul tău',trap:'Lasă acest câmp gol',
+  privacy:'Folosim adresa de e-mail pentru a răspunde. Consultă ',privacyLink:'politica de confidențialitate',submit:'Trimite mesajul',
+  short:'Introdu un mesaj de cel puțin 10 caractere.',sending:'Mesajul se trimite…',
+  success:'Mulțumim! Mesajul a fost trimis.',limit:'Limita de trimitere a fost atinsă. Încearcă mai târziu.',
+  rejected:'Mesajul nu a putut fi trimis. Verifică informațiile și încearcă din nou.',
+  unconfirmed:'Trimiterea nu a putut fi confirmată. Încearcă mai târziu.',
+} : german ? {
   preview: 'In dieser Vorschau ist der E-Mail-Versand deaktiviert.',
   email: 'Deine E-Mail-Adresse', message: 'Deine Nachricht',
   trap: 'Dieses Feld bitte leer lassen', privacy: 'Wir verwenden deine E-Mail-Adresse, um dir zu antworten.',
@@ -38,7 +46,7 @@ const copy = german ? {
     <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
   </label>
   <div hidden><input name="_gotcha" tabindex="-1" autocomplete="off" aria-label={copy.trap} /></div>
-  <p class="muted" id="contact-privacy">{copy.privacy} {!german && "See our "}<a href={german ? '/de/datenschutz/' : '/privacy/'}>{copy.privacyLink}</a>{!german && "."}</p>
+  <p class="muted" id="contact-privacy">{copy.privacy} {!german && !romanian && "See our "}<a href={romanian?'/ro/confidentialitate/':german?'/de/datenschutz/':'/privacy/'}>{copy.privacyLink}</a>{!german && "."}</p>
   <button class="primary" type="submit" disabled={!endpoint}>{copy.submit}</button>
   <p class="contact-status" role="status" aria-atomic="true"
     data-short={copy.short} data-sending={copy.sending} data-success={copy.success}

@@ -1,9 +1,10 @@
 ---
 import { calculatorCategories } from '../lib/categories';
 import { germanCategories } from '../lib/german';
-const { german = false } = Astro.props;
-const navLabel = german ? 'Rechner' : 'Calculator categories';
-const links = german
+import { romanianCategories } from '../lib/romanian';
+const { german = false, romanian = false } = Astro.props;
+const navLabel = romanian ? 'Categorii de calculatoare' : german ? 'Rechner' : 'Calculator categories';
+const links = romanian ? romanianCategories.map(category=>({href:'/ro/#'+category.id,title:category.title})) : german
   ? germanCategories.map(category => ({ href: '/de/#' + category.id, title: category.title }))
   : calculatorCategories.map(category => ({ href: '/#' + category.id, title: category.title }));
 ---
@@ -11,7 +12,7 @@ const links = german
   {links.map(link => <a href={link.href}>{link.title}</a>)}
 </nav>
 <details class="category-nav-mobile" data-category-menu>
-  <summary><span class="menu-icon" aria-hidden="true"></span> {german ? 'Menü' : 'Menu'}</summary>
+  <summary><span class="menu-icon" aria-hidden="true"></span> {romanian?'Meniu':german?'Menü':'Menu'}</summary>
   <nav aria-label={navLabel}>
     {links.map(link => <a href={link.href}>{link.title}</a>)}
   </nav>

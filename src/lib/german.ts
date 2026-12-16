@@ -1,3 +1,4 @@
+import { woodTools } from './wood-content';
 import { calculatorCategories } from './categories';
 import { germanMoreTools } from './german-more';
 
@@ -39,7 +40,10 @@ const germanFirstTools = {
 } as const;
 
 export const germanTools = { ...germanFirstTools, ...germanMoreTools };
-export const germanRoutes = Object.entries(germanTools).map(([slug, tool]) => ({ path: '/de/' + slug + '/', ...tool }));
+export const germanRoutes = [
+  ...Object.entries(germanTools).map(([slug, tool]) => ({ path: '/de/' + slug + '/', ...tool })),
+  ...woodTools.map(t => ({ path: '/de/' + t.de.slug + '/', english: '/' + t.en.slug + '/', kind: t.kind, title: t.de.title, description: t.de.description })),
+];
 export const germanMethodologyPath = '/de/berechnungsmethoden/';
 const languagePairs = [
   { path: '/de/', english: '/' },
@@ -55,7 +59,7 @@ export function languagePair(path: string) {
   return languagePairs.find(pair => pair.path === path || pair.english === path);
 }
 
-const germanCategoryNames = ['Fläche & Maße', 'Volumen', 'Haus & Garten', 'Pools & Tanks', 'Versand & Verpackung', 'Einheiten'];
+const germanCategoryNames = ['Fläche & Maße', 'Volumen', 'Haus & Garten', 'Pools & Tanks', 'Versand & Verpackung', 'Einheiten', 'Holz & Brennholz'];
 
 export const germanCategories = calculatorCategories.map((category, index) => ({
   id: category.id,

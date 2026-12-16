@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+import WoodCalculator from './WoodCalculator';
+import { woodTools, woodPath, type Language } from '../lib/wood-content';
+import type { WoodKind } from '../lib/wood';
+interface Props { kind: WoodKind; lang: Language }
+const { kind, lang } = Astro.props;
+const tool = woodTools.find(item=>item.kind===kind)!;
+const page = tool[lang];
+const labels = { en:['Home','How to calculate','Worked example','Important','Related calculators','Method and sources'], de:['Startseite','So funktioniert die Berechnung','Rechenbeispiel','Wichtiger Hinweis','Weitere Rechner','Methode und Quellen'], ro:['Acasă','Cum se calculează','Exemplu de calcul','Notă importantă','Calculatoare similare','Metodă și surse'] }[lang];
+const home=lang==='en'?'/':'/'+lang+'/';
+---
+<Site title={page.title} description={page.description} application german={lang==='de'} romanian={lang==='ro'}>
+  <div class="wrap tool-page">
+    <nav class="tool-breadcrumb" aria-label={lang==='en'?'Breadcrumb':lang==='de'?'Brotkrumennavigation':'Navigare ierarhică'}><a href={home}>{labels[0]}</a><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
+    <div class="page-intro"><h1>{page.title}</h1><p>{page.description}</p></div>
+    <WoodCalculator kind={kind} lang={lang} client:load />
+    <article class="reading">
+      <h2>{labels[1]}</h2><p>{page.instructions}</p>
+      <h2>{labels[2]}</h2><p>{page.example}</p>
+      <h2>{labels[3]}</h2><p>{page.note}</p>
+      {(kind==='firewood'||kind==='conversion'||kind==='yield')&&<><h2>{labels[5]}</h2><p>{kind==='yield'?<><a href="https://ask.ifas.ufl.edu/publication/FR426">UF/IFAS – Timber Inventory: A Primer for Landowners</a> · <a href="https://www.fs.usda.gov/im/directives/fsh/2409.11/2409.11-NF%20LOGSCALING%20HDBK.pdf">USDA Forest Service – National Forest Log Scaling Handbook</a></>:<a href="https://www.lwf.bayern.de/forsttechnik-holz/holzverwendung/051664/">Bayerische Landesanstalt für Wald und Forstwirtschaft – Scheitholz</a>}</p></>}
+      <h2>{labels[4]}</h2><ul>{woodTools.filter(item=>item.kind!==kind).map(item=><li><a href={woodPath(item,lang)}>{item[lang].title}</a></li>)}</ul>
+    </article>
+  </div>
+</Site>
